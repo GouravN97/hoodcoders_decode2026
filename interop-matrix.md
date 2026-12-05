@@ -1,13 +1,13 @@
 # Inji interoperability matrix
 
-Generated 2026-12-03T20:39:43.430Z from 8 finished runs. Each cell is the latest run of that combination; negative tests (tampers, expected Invalid or Expired) are left out, so each cell says whether the normal path works. Versions are the ones the catalog reported when the run was created.
+Generated 2026-12-05T02:36:24.873Z from 8 finished runs. Each cell is the latest run of that combination; negative tests (tampers, expected Invalid or Expired) are left out, so each cell says whether the normal path works. Versions are the ones the catalog reported when the run was created.
 
 | Issuer | Wallet | Verifier | JSON-LD VC (`ldp_vc`) | SD-JWT VC (`vc+sd-jwt`) | mDoc / mDL (`mso_mdoc`) |
 | --- | --- | --- | --- | --- | --- |
-| Inji Certify (mock mDoc) 0.14.0 | Mock wallet 0.1.0 | Mock verifier 0.1.0 |  |  | [✅ Pass (Valid)](http://localhost:8100/runs/f11e59ea-9216-43d3-a4f0-467a442de33c) |
-| Inji Certify 0.14.0 | Mock wallet 0.1.0 | — (issue only) | [✅ Pass (issued)](http://localhost:8100/runs/a3ec4de3-aa3e-44bf-bf32-1a48dc4119be) | [✅ Pass (issued)](http://localhost:8100/runs/6c2b0277-dd39-46bb-ad2e-834a3b2ea981) |  |
-| Inji Certify 0.14.0 | Mock wallet 0.1.0 | Inji Verify (MOSIP Collab) collab |  | [✅ Pass (Valid)](http://localhost:8100/runs/11058652-31e6-4509-b4a6-89c88b7aed37) |  |
-| Inji Certify 0.14.0 | Mock wallet 0.1.0 | Inji Verify 0.18.2 | [✅ Pass (Valid)](http://localhost:8100/runs/db19f92d-99e8-4286-9886-2b6fd7c94ccb) | [✅ Pass (Valid) · 2/2 passed](http://localhost:8100/runs/6c68a7e1-1812-4dff-97bb-1f28ae336b2b) |  |
-| Inji Certify 0.14.0 | Mock wallet 0.1.0 | Mock verifier 0.1.0 |  | [✅ Pass (Valid)](http://localhost:8100/runs/b5bde9c3-c9a5-4525-9567-100586dfa524) |  |
+| Inji Certify (mock mDoc) 0.14.0 | Mock wallet 0.1.0 | Mock verifier 0.1.0 |  |  | [✅ Pass (Valid)](http://localhost:8100/runs/8c346870-80f2-4a21-b5eb-3c915fe9ad91) |
+| Inji Certify 0.14.0 | Mock wallet 0.1.0 | — (issue only) | [✅ Pass (issued)](http://localhost:8100/runs/ecea42da-4d55-4328-ae3d-f77c77340d4b) | [✅ Pass (issued)](http://localhost:8100/runs/cf9030c7-2db4-4eee-9c8c-f383e167f6fb) |  |
+| Inji Certify 0.14.0 | Mock wallet 0.1.0 | Inji Verify (MOSIP Collab) collab |  | [✅ Pass (Valid)](http://localhost:8100/runs/54905af1-123d-45b5-a820-5a32e18bb5d7) |  |
+| Inji Certify 0.14.0 | Mock wallet 0.1.0 | Inji Verify 0.18.2 | [✅ Pass (Valid)](http://localhost:8100/runs/6d932b9b-daaf-464d-b34f-b95cbc04e150) | [✅ Pass (Valid) · 2/2 passed](http://localhost:8100/runs/c5a84b93-65c6-441c-a689-d445dee8263d) |  |
+| Inji Certify 0.14.0 | Mock wallet 0.1.0 | Mock verifier 0.1.0 |  | [✅ Pass (Valid)](http://localhost:8100/runs/b61c6229-a811-4ed9-91d9-780fe653baf5) |  |
 
 Legend: ✅ pass · ⚠️ pass with warnings · ❌ fail · ❔ inconclusive · ➖ known unsupported. In brackets: what the verifier answered or, for issue-only runs, whether the credential was issued into the wallet.
