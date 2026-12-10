@@ -1,8 +1,8 @@
 {
   "matrix": "nightly",
   "bff": "http://localhost:8101",
-  "startedAt": "2026-12-09T04:57:51.815Z",
-  "finishedAt": "2026-12-09T04:58:35.773Z",
+  "startedAt": "2026-12-10T08:57:59.884Z",
+  "finishedAt": "2026-12-10T09:00:56.276Z",
   "matrixFile": "nightly.yaml",
   "lanes": [
     {
@@ -21,12 +21,12 @@
         "format": "vc+sd-jwt"
       },
       "status": "pass",
-      "runId": "fe880993-a819-430c-a74f-ef9fb1d52d71",
+      "runId": "f2ec2161-e58a-43cf-9aad-a6544b463c6c",
       "report": {
-        "runId": "fe880993-a819-430c-a74f-ef9fb1d52d71",
-        "createdAt": "2026-12-09T04:57:53.321Z",
-        "finishedAt": "2026-12-09T04:57:54.917Z",
-        "durationMs": 1596,
+        "runId": "f2ec2161-e58a-43cf-9aad-a6544b463c6c",
+        "createdAt": "2026-12-10T08:58:01.605Z",
+        "finishedAt": "2026-12-10T08:58:03.034Z",
+        "durationMs": 1429,
         "mode": "full",
         "issuer": {
           "role": "issuer",
@@ -61,28 +61,28 @@
             "step": "offer_prepared",
             "status": "done",
             "evidenceKind": "adapter",
-            "durationMs": 88
+            "durationMs": 78
           },
           {
             "phase": "issuing",
             "step": "offer_delivered",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 44
+            "durationMs": 37
           },
           {
             "phase": "issuing",
             "step": "oid4vci.token",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 160
+            "durationMs": 141
           },
           {
             "phase": "issuing",
             "step": "oid4vci.credential",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 429
+            "durationMs": 334
           },
           {
             "phase": "holding",
@@ -96,14 +96,14 @@
             "step": "request_created",
             "status": "done",
             "evidenceKind": "adapter",
-            "durationMs": 231
+            "durationMs": 207
           },
           {
             "phase": "presenting",
             "step": "request_delivered",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 142
+            "durationMs": 154
           },
           {
             "phase": "presenting",
@@ -117,26 +117,26 @@
             "step": "oid4vp.response",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 92
+            "durationMs": 94
           },
           {
             "phase": "verifying",
             "step": "verify.result",
             "status": "done",
             "evidenceKind": "adapter",
-            "durationMs": 387
+            "durationMs": 360
           }
         ],
         "correlation": "exact",
         "findings": [
           {
-            "id": "10b25611-19c5-49bf-8598-12794b8becd2",
+            "id": "2dd035f2-3de3-4a49-8b9c-5136a1b7bd7b",
             "checkId": "VER-002",
             "stage": "verification",
             "severity": "INFO",
             "message": "Second opinion agrees: Inji Verify and Mock verifier both say Valid",
             "specRef": "Playground differential verification (plan §12)",
-            "exchangeId": "ef4e0750-80dc-40af-9296-755fac8e2ad3"
+            "exchangeId": "e8e14f7b-c36b-422e-9ed9-9ca44b9287ff"
           }
         ],
         "secondOpinion": {
@@ -183,16 +183,16 @@
           ],
           "comparable": true,
           "agrees": true,
-          "exchangeId": "ef4e0750-80dc-40af-9296-755fac8e2ad3"
+          "exchangeId": "e8e14f7b-c36b-422e-9ed9-9ca44b9287ff"
         },
         "prediction": {
           "status": "supported",
           "reasons": []
         },
         "sequence": "sequenceDiagram\n  participant P as Playground<br/>(BFF)\n  participant I as Inji Certify<br/>(behind the Protocol Tap)\n  participant W as Mock wallet<br/>(wallet)\n  participant L as Mock wallet OpenID4VP code<br/>(inside the wallet, not observable)\n  participant V as Inji Verify<br/>(behind the Protocol Tap)\n  P->>I: Credential offer · 200\n  P-)W: Credential offer (QR / link)\n  W->>I: Credential offer · 200\n  W->>I: Issuer metadata · 200\n  W->>I: Authorization server metadata · 200\n  W->>I: Token exchange · 200\n  W->>I: Credential request · 200\n  P->>V: Create VP request · 201\n  P-)W: Authorization request (QR / link)\n  W->>V: Request object · 200\n  W->>V: DID resolution · 200\n  W--)L: Request to library (inferred)\n  L--)W: vp_token built and signed (inferred)\n  W->>V: Presentation response · 200\n  P->>V: Status poll · 200\n  P->>V: Verification result · 200\n  Note over P: Second opinion from the other verifier · 200 (outside the protocol)",
-        "inspectorUrl": "http://localhost:8100/runs/fe880993-a819-430c-a74f-ef9fb1d52d71?view=inspector"
+        "inspectorUrl": "http://localhost:8100/runs/f2ec2161-e58a-43cf-9aad-a6544b463c6c?view=inspector"
       },
-      "durationMs": 2079
+      "durationMs": 2074
     },
     {
       "key": "inji-certify → mock-wallet → inji-verify · ldp_vc",
@@ -209,13 +209,13 @@
         "verifierId": "inji-verify",
         "format": "ldp_vc"
       },
-      "status": "pass",
-      "runId": "ded7081c-ebe4-416f-b62d-691beb5a6382",
+      "status": "fail",
+      "runId": "ab45d30d-22ab-4c27-bf32-f59171e4365b",
       "report": {
-        "runId": "ded7081c-ebe4-416f-b62d-691beb5a6382",
-        "createdAt": "2026-12-09T04:57:55.356Z",
-        "finishedAt": "2026-12-09T04:57:57.363Z",
-        "durationMs": 2007,
+        "runId": "ab45d30d-22ab-4c27-bf32-f59171e4365b",
+        "createdAt": "2026-12-10T08:58:03.638Z",
+        "finishedAt": "2026-12-10T08:58:23.984Z",
+        "durationMs": 20346,
         "mode": "full",
         "issuer": {
           "role": "issuer",
@@ -237,20 +237,23 @@
         },
         "format": "ldp_vc",
         "credentialConfigurationId": "FarmerCredential",
-        "proofType": "Ed25519Signature2020",
         "grantType": "pre-authorized_code",
         "presentationFlow": "cross-device-qr",
         "expectedOutcome": "VALID",
-        "observedOutcome": "VALID",
-        "verdict": "PASS",
-        "passed": true,
+        "verdict": "FAIL",
+        "passed": false,
+        "error": {
+          "step": "oid4vci.credential",
+          "message": "POST https://certify.localhost:8443/v1/certify/issuance/credential failed: The operation was aborted due to timeout",
+          "status": 502
+        },
         "steps": [
           {
             "phase": "issuing",
             "step": "offer_prepared",
             "status": "done",
             "evidenceKind": "adapter",
-            "durationMs": 28
+            "durationMs": 24
           },
           {
             "phase": "issuing",
@@ -264,56 +267,49 @@
             "step": "oid4vci.token",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 55
+            "durationMs": 49
           },
           {
             "phase": "issuing",
             "step": "oid4vci.credential",
-            "status": "done",
-            "evidenceKind": "tap",
-            "durationMs": 778
+            "status": "failed",
+            "durationMs": 20254
           },
           {
             "phase": "holding",
             "step": "credential_held",
-            "status": "done",
-            "evidenceKind": "adapter",
+            "status": "skipped",
             "durationMs": 0
           },
           {
             "phase": "presenting",
             "step": "request_created",
-            "status": "done",
-            "evidenceKind": "adapter",
-            "durationMs": 13
+            "status": "skipped",
+            "durationMs": 0
           },
           {
             "phase": "presenting",
             "step": "request_delivered",
-            "status": "done",
-            "evidenceKind": "tap",
-            "durationMs": 14
+            "status": "skipped",
+            "durationMs": 0
           },
           {
             "phase": "presenting",
             "step": "oid4vp.request_object",
-            "status": "done",
-            "evidenceKind": "tap",
+            "status": "skipped",
             "durationMs": 0
           },
           {
             "phase": "presenting",
             "step": "oid4vp.response",
-            "status": "done",
-            "evidenceKind": "tap",
-            "durationMs": 116
+            "status": "skipped",
+            "durationMs": 0
           },
           {
             "phase": "verifying",
             "step": "verify.result",
-            "status": "done",
-            "evidenceKind": "adapter",
-            "durationMs": 980
+            "status": "skipped",
+            "durationMs": 0
           }
         ],
         "correlation": "exact",
@@ -322,10 +318,10 @@
           "status": "supported",
           "reasons": []
         },
-        "sequence": "sequenceDiagram\n  participant P as Playground<br/>(BFF)\n  participant I as Inji Certify<br/>(behind the Protocol Tap)\n  participant W as Mock wallet<br/>(wallet)\n  participant L as Mock wallet OpenID4VP code<br/>(inside the wallet, not observable)\n  participant V as Inji Verify<br/>(behind the Protocol Tap)\n  P->>I: Credential offer · 200\n  P-)W: Credential offer (QR / link)\n  W->>I: Credential offer · 200\n  W->>I: Issuer metadata · 200\n  W->>I: Authorization server metadata · 200\n  W->>I: Token exchange · 200\n  W->>I: Credential request · 200\n  P->>V: Create VP request · 201\n  P-)W: Authorization request (QR / link)\n  W->>V: Request object · 200\n  W->>V: DID resolution · 200\n  W--)L: Request to library (inferred)\n  L--)W: vp_token built and signed (inferred)\n  W->>V: Presentation response · 200\n  P->>V: Status poll · 200\n  P->>V: Verification result · 200",
-        "inspectorUrl": "http://localhost:8100/runs/ded7081c-ebe4-416f-b62d-691beb5a6382?view=inspector"
+        "sequence": "sequenceDiagram\n  participant P as Playground<br/>(BFF)\n  participant I as Inji Certify<br/>(behind the Protocol Tap)\n  participant W as Mock wallet<br/>(wallet)\n  P->>I: Credential offer · 200\n  P-)W: Credential offer (QR / link)\n  W->>I: Credential offer · 200\n  W->>I: Issuer metadata · 200\n  W->>I: Authorization server metadata · 200\n  W->>I: Token exchange · 200",
+        "inspectorUrl": "http://localhost:8100/runs/ab45d30d-22ab-4c27-bf32-f59171e4365b?view=inspector"
       },
-      "durationMs": 2016
+      "durationMs": 21062
     },
     {
       "key": "inji-certify → mock-wallet → mock-verifier · vc+sd-jwt",
@@ -343,12 +339,12 @@
         "format": "vc+sd-jwt"
       },
       "status": "pass",
-      "runId": "6b66f06e-1abd-4cb8-8ee3-468dba1a3fdb",
+      "runId": "1acb1060-e194-4ccf-8291-ce13c6911573",
       "report": {
-        "runId": "6b66f06e-1abd-4cb8-8ee3-468dba1a3fdb",
-        "createdAt": "2026-12-09T04:57:57.372Z",
-        "finishedAt": "2026-12-09T04:57:57.587Z",
-        "durationMs": 215,
+        "runId": "1acb1060-e194-4ccf-8291-ce13c6911573",
+        "createdAt": "2026-12-10T08:58:24.701Z",
+        "finishedAt": "2026-12-10T08:58:24.907Z",
+        "durationMs": 206,
         "mode": "full",
         "issuer": {
           "role": "issuer",
@@ -383,49 +379,49 @@
             "step": "offer_prepared",
             "status": "done",
             "evidenceKind": "adapter",
-            "durationMs": 27
+            "durationMs": 29
           },
           {
             "phase": "issuing",
             "step": "offer_delivered",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 9
+            "durationMs": 7
           },
           {
             "phase": "issuing",
             "step": "oid4vci.token",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 49
+            "durationMs": 46
           },
           {
             "phase": "issuing",
             "step": "oid4vci.credential",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 66
+            "durationMs": 56
           },
           {
             "phase": "holding",
             "step": "credential_held",
             "status": "done",
             "evidenceKind": "adapter",
-            "durationMs": 2
+            "durationMs": 1
           },
           {
             "phase": "presenting",
             "step": "request_created",
             "status": "done",
             "evidenceKind": "adapter",
-            "durationMs": 9
+            "durationMs": 8
           },
           {
             "phase": "presenting",
             "step": "request_delivered",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 6
+            "durationMs": 11
           },
           {
             "phase": "presenting",
@@ -439,26 +435,26 @@
             "step": "oid4vp.response",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 14
+            "durationMs": 18
           },
           {
             "phase": "verifying",
             "step": "verify.result",
             "status": "done",
             "evidenceKind": "adapter",
-            "durationMs": 25
+            "durationMs": 22
           }
         ],
         "correlation": "exact",
         "findings": [
           {
-            "id": "2ca4ab4a-03c6-46ca-9806-2062d42a3195",
+            "id": "33f2dd07-bd15-4301-86fa-dafb3b8a1618",
             "checkId": "VER-002",
             "stage": "verification",
             "severity": "INFO",
             "message": "Second opinion agrees: Mock verifier and Inji Verify both say Valid",
             "specRef": "Playground differential verification (plan §12)",
-            "exchangeId": "c3a5a15c-d5ec-4cfb-a07b-0598750c6e2f"
+            "exchangeId": "49043125-f2be-4a20-9b75-b74814e500b9"
           }
         ],
         "secondOpinion": {
@@ -467,16 +463,16 @@
           "outcome": "VALID",
           "comparable": true,
           "agrees": true,
-          "exchangeId": "c3a5a15c-d5ec-4cfb-a07b-0598750c6e2f"
+          "exchangeId": "49043125-f2be-4a20-9b75-b74814e500b9"
         },
         "prediction": {
           "status": "supported",
           "reasons": []
         },
         "sequence": "sequenceDiagram\n  participant P as Playground<br/>(BFF)\n  participant I as Inji Certify<br/>(behind the Protocol Tap)\n  participant W as Mock wallet<br/>(wallet)\n  participant L as Mock wallet OpenID4VP code<br/>(inside the wallet, not observable)\n  participant V as Mock verifier<br/>(behind the Protocol Tap)\n  P->>I: Credential offer · 200\n  P-)W: Credential offer (QR / link)\n  W->>I: Credential offer · 200\n  W->>I: Issuer metadata · 200\n  W->>I: Authorization server metadata · 200\n  W->>I: Token exchange · 200\n  W->>I: Credential request · 200\n  P->>V: Create VP request · 201\n  P-)W: Authorization request (QR / link)\n  W->>V: Request object · 200\n  W->>V: DID resolution · 200\n  W--)L: Request to library (inferred)\n  L--)W: vp_token built and signed (inferred)\n  W->>V: Presentation response · 200\n  P->>V: Status poll · 200\n  P->>V: Verification result · 200\n  Note over P: Second opinion from the other verifier · 200 (outside the protocol)",
-        "inspectorUrl": "http://localhost:8100/runs/6b66f06e-1abd-4cb8-8ee3-468dba1a3fdb?view=inspector"
+        "inspectorUrl": "http://localhost:8100/runs/1acb1060-e194-4ccf-8291-ce13c6911573?view=inspector"
       },
-      "durationMs": 1010
+      "durationMs": 1011
     },
     {
       "key": "inji-certify → mock-wallet → inji-verify · vc+sd-jwt · issue-only",
@@ -494,12 +490,12 @@
         "format": "vc+sd-jwt"
       },
       "status": "pass",
-      "runId": "bc6c6d6a-2df3-49ef-84c9-2324edc515a3",
+      "runId": "766cb834-4d44-423d-8650-c1c6747eea6b",
       "report": {
-        "runId": "bc6c6d6a-2df3-49ef-84c9-2324edc515a3",
-        "createdAt": "2026-12-09T04:57:58.382Z",
-        "finishedAt": "2026-12-09T04:57:58.505Z",
-        "durationMs": 123,
+        "runId": "766cb834-4d44-423d-8650-c1c6747eea6b",
+        "createdAt": "2026-12-10T08:58:25.711Z",
+        "finishedAt": "2026-12-10T08:58:25.853Z",
+        "durationMs": 142,
         "mode": "issue-only",
         "issuer": {
           "role": "issuer",
@@ -533,35 +529,35 @@
             "step": "offer_prepared",
             "status": "done",
             "evidenceKind": "adapter",
-            "durationMs": 19
+            "durationMs": 24
           },
           {
             "phase": "issuing",
             "step": "offer_delivered",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 5
+            "durationMs": 7
           },
           {
             "phase": "issuing",
             "step": "oid4vci.token",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 31
+            "durationMs": 40
           },
           {
             "phase": "issuing",
             "step": "oid4vci.credential",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 58
+            "durationMs": 63
           },
           {
             "phase": "holding",
             "step": "credential_held",
             "status": "done",
             "evidenceKind": "adapter",
-            "durationMs": 1
+            "durationMs": 2
           }
         ],
         "correlation": "exact",
@@ -571,9 +567,9 @@
           "reasons": []
         },
         "sequence": "sequenceDiagram\n  participant P as Playground<br/>(BFF)\n  participant I as Inji Certify<br/>(behind the Protocol Tap)\n  participant W as Mock wallet<br/>(wallet)\n  P->>I: Credential offer · 200\n  P-)W: Credential offer (QR / link)\n  W->>I: Credential offer · 200\n  W->>I: Issuer metadata · 200\n  W->>I: Authorization server metadata · 200\n  W->>I: Token exchange · 200\n  W->>I: Credential request · 200",
-        "inspectorUrl": "http://localhost:8100/runs/bc6c6d6a-2df3-49ef-84c9-2324edc515a3?view=inspector"
+        "inspectorUrl": "http://localhost:8100/runs/766cb834-4d44-423d-8650-c1c6747eea6b?view=inspector"
       },
-      "durationMs": 1008
+      "durationMs": 1007
     },
     {
       "key": "inji-certify → mock-wallet → inji-verify · ldp_vc · issue-only",
@@ -590,13 +586,13 @@
         "verifierId": "inji-verify",
         "format": "ldp_vc"
       },
-      "status": "pass",
-      "runId": "0b82426e-119a-4d71-b113-2c77233cdc6a",
+      "status": "fail",
+      "runId": "009be552-5693-4421-a865-948325b9d2d0",
       "report": {
-        "runId": "0b82426e-119a-4d71-b113-2c77233cdc6a",
-        "createdAt": "2026-12-09T04:57:59.391Z",
-        "finishedAt": "2026-12-09T04:57:59.643Z",
-        "durationMs": 252,
+        "runId": "009be552-5693-4421-a865-948325b9d2d0",
+        "createdAt": "2026-12-10T08:58:26.719Z",
+        "finishedAt": "2026-12-10T08:58:47.037Z",
+        "durationMs": 20318,
         "mode": "issue-only",
         "issuer": {
           "role": "issuer",
@@ -618,47 +614,49 @@
         },
         "format": "ldp_vc",
         "credentialConfigurationId": "FarmerCredential",
-        "proofType": "Ed25519Signature2020",
         "grantType": "pre-authorized_code",
         "presentationFlow": "cross-device-qr",
         "expectedOutcome": "VALID",
-        "verdict": "PASS",
-        "passed": true,
+        "verdict": "FAIL",
+        "passed": false,
+        "error": {
+          "step": "oid4vci.credential",
+          "message": "POST https://certify.localhost:8443/v1/certify/issuance/credential failed: The operation was aborted due to timeout",
+          "status": 502
+        },
         "steps": [
           {
             "phase": "issuing",
             "step": "offer_prepared",
             "status": "done",
             "evidenceKind": "adapter",
-            "durationMs": 28
+            "durationMs": 21
           },
           {
             "phase": "issuing",
             "step": "offer_delivered",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 7
+            "durationMs": 6
           },
           {
             "phase": "issuing",
             "step": "oid4vci.token",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 37
+            "durationMs": 34
           },
           {
             "phase": "issuing",
             "step": "oid4vci.credential",
-            "status": "done",
-            "evidenceKind": "tap",
-            "durationMs": 174
+            "status": "failed",
+            "durationMs": 20251
           },
           {
             "phase": "holding",
             "step": "credential_held",
-            "status": "done",
-            "evidenceKind": "adapter",
-            "durationMs": 1
+            "status": "skipped",
+            "durationMs": 0
           }
         ],
         "correlation": "exact",
@@ -667,10 +665,10 @@
           "status": "supported",
           "reasons": []
         },
-        "sequence": "sequenceDiagram\n  participant P as Playground<br/>(BFF)\n  participant I as Inji Certify<br/>(behind the Protocol Tap)\n  participant W as Mock wallet<br/>(wallet)\n  P->>I: Credential offer · 200\n  P-)W: Credential offer (QR / link)\n  W->>I: Credential offer · 200\n  W->>I: Issuer metadata · 200\n  W->>I: Authorization server metadata · 200\n  W->>I: Token exchange · 200\n  W->>I: Credential request · 200",
-        "inspectorUrl": "http://localhost:8100/runs/0b82426e-119a-4d71-b113-2c77233cdc6a?view=inspector"
+        "sequence": "sequenceDiagram\n  participant P as Playground<br/>(BFF)\n  participant I as Inji Certify<br/>(behind the Protocol Tap)\n  participant W as Mock wallet<br/>(wallet)\n  P->>I: Credential offer · 200\n  P-)W: Credential offer (QR / link)\n  W->>I: Credential offer · 200\n  W->>I: Issuer metadata · 200\n  W->>I: Authorization server metadata · 200\n  W->>I: Token exchange · 200",
+        "inspectorUrl": "http://localhost:8100/runs/009be552-5693-4421-a865-948325b9d2d0?view=inspector"
       },
-      "durationMs": 1009
+      "durationMs": 21035
     },
     {
       "key": "inji-certify → mock-wallet → inji-verify · vc+sd-jwt · present-only",
@@ -688,12 +686,12 @@
         "format": "vc+sd-jwt"
       },
       "status": "pass",
-      "runId": "1f32edcf-7513-48f2-830e-8d5b3c817636",
+      "runId": "2e1e2ef1-5a0f-4e53-bf67-5851e98858ec",
       "report": {
-        "runId": "1f32edcf-7513-48f2-830e-8d5b3c817636",
-        "createdAt": "2026-12-09T04:58:00.399Z",
-        "finishedAt": "2026-12-09T04:58:00.487Z",
-        "durationMs": 88,
+        "runId": "2e1e2ef1-5a0f-4e53-bf67-5851e98858ec",
+        "createdAt": "2026-12-10T08:58:47.754Z",
+        "finishedAt": "2026-12-10T08:58:47.854Z",
+        "durationMs": 100,
         "mode": "present-only",
         "issuer": {
           "role": "issuer",
@@ -735,14 +733,14 @@
             "step": "request_created",
             "status": "done",
             "evidenceKind": "adapter",
-            "durationMs": 12
+            "durationMs": 13
           },
           {
             "phase": "presenting",
             "step": "request_delivered",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 10
+            "durationMs": 14
           },
           {
             "phase": "presenting",
@@ -756,26 +754,26 @@
             "step": "oid4vp.response",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 32
+            "durationMs": 35
           },
           {
             "phase": "verifying",
             "step": "verify.result",
             "status": "done",
             "evidenceKind": "adapter",
-            "durationMs": 25
+            "durationMs": 27
           }
         ],
         "correlation": "exact",
         "findings": [
           {
-            "id": "74f15051-1c88-4b5d-be1f-270c77a006b3",
+            "id": "fce6e79f-ec64-400e-bc8e-677a19532d3c",
             "checkId": "VER-002",
             "stage": "verification",
             "severity": "INFO",
             "message": "Second opinion agrees: Inji Verify and Mock verifier both say Valid",
             "specRef": "Playground differential verification (plan §12)",
-            "exchangeId": "79253f75-ec3f-4d1a-9556-ee46f4ae0afc"
+            "exchangeId": "9ab3f70e-c55f-4209-a85c-d5b5eded6e02"
           }
         ],
         "secondOpinion": {
@@ -822,16 +820,16 @@
           ],
           "comparable": true,
           "agrees": true,
-          "exchangeId": "79253f75-ec3f-4d1a-9556-ee46f4ae0afc"
+          "exchangeId": "9ab3f70e-c55f-4209-a85c-d5b5eded6e02"
         },
         "prediction": {
           "status": "supported",
           "reasons": []
         },
         "sequence": "sequenceDiagram\n  participant P as Playground<br/>(BFF)\n  participant W as Mock wallet<br/>(wallet)\n  participant L as Mock wallet OpenID4VP code<br/>(inside the wallet, not observable)\n  participant V as Inji Verify<br/>(behind the Protocol Tap)\n  P->>V: Create VP request · 201\n  P-)W: Authorization request (QR / link)\n  W->>V: Request object · 200\n  W->>V: DID resolution · 200\n  W--)L: Request to library (inferred)\n  L--)W: vp_token built and signed (inferred)\n  W->>V: Presentation response · 200\n  P->>V: Status poll · 200\n  P->>V: Verification result · 200\n  Note over P: Second opinion from the other verifier · 200 (outside the protocol)",
-        "inspectorUrl": "http://localhost:8100/runs/1f32edcf-7513-48f2-830e-8d5b3c817636?view=inspector"
+        "inspectorUrl": "http://localhost:8100/runs/2e1e2ef1-5a0f-4e53-bf67-5851e98858ec?view=inspector"
       },
-      "durationMs": 1008
+      "durationMs": 1007
     },
     {
       "key": "inji-certify → mock-wallet → inji-verify · vc+sd-jwt · T-SIG-FLIP · expect INVALID",
@@ -852,12 +850,12 @@
         "format": "vc+sd-jwt"
       },
       "status": "pass",
-      "runId": "84441dfa-e2b0-4da9-806d-28507a053320",
+      "runId": "c5119769-0d55-4cbd-b3a1-6917ed96a41f",
       "report": {
-        "runId": "84441dfa-e2b0-4da9-806d-28507a053320",
-        "createdAt": "2026-12-09T04:58:01.408Z",
-        "finishedAt": "2026-12-09T04:58:01.625Z",
-        "durationMs": 217,
+        "runId": "c5119769-0d55-4cbd-b3a1-6917ed96a41f",
+        "createdAt": "2026-12-10T08:58:48.762Z",
+        "finishedAt": "2026-12-10T08:58:48.977Z",
+        "durationMs": 215,
         "mode": "full",
         "issuer": {
           "role": "issuer",
@@ -892,7 +890,7 @@
             "step": "offer_prepared",
             "status": "done",
             "evidenceKind": "adapter",
-            "durationMs": 19
+            "durationMs": 26
           },
           {
             "phase": "issuing",
@@ -906,14 +904,14 @@
             "step": "oid4vci.token",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 36
+            "durationMs": 35
           },
           {
             "phase": "issuing",
             "step": "oid4vci.credential",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 63
+            "durationMs": 54
           },
           {
             "phase": "holding",
@@ -934,7 +932,7 @@
             "step": "request_delivered",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 10
+            "durationMs": 12
           },
           {
             "phase": "presenting",
@@ -948,7 +946,7 @@
             "step": "oid4vp.response",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 27
+            "durationMs": 30
           },
           {
             "phase": "verifying",
@@ -961,22 +959,22 @@
         "correlation": "exact",
         "findings": [
           {
-            "id": "dc287abe-a24f-4347-a43a-b395d37dcdb6",
+            "id": "5e6a00c7-da0c-4a54-a1ce-eec753554078",
             "checkId": "VER-002",
             "stage": "verification",
             "severity": "INFO",
             "message": "Second opinion agrees: Inji Verify and Mock verifier both say Invalid",
             "specRef": "Playground differential verification (plan §12)",
-            "exchangeId": "1dd33ede-2c7a-4fbb-b831-eeef456da850"
+            "exchangeId": "75aeeca2-a269-4be9-8448-558028f0f821"
           },
           {
-            "id": "392abac4-65d8-4560-872f-d0343a6b9c4b",
+            "id": "788f47e7-bd8c-40e4-8e96-ed29b83e1337",
             "checkId": "TAMPER-001",
             "stage": "verification",
             "severity": "PASS",
             "message": "Inji Verify rejected the T-SIG-FLIP presentation as expected",
             "specRef": "Playground tamper catalogue (plan §13)",
-            "exchangeId": "8d0fb6e9-2d06-416a-9b77-6f335be68d94"
+            "exchangeId": "fe6054d0-8ae6-46c5-b87e-95063e5545d1"
           }
         ],
         "tamper": {
@@ -985,7 +983,7 @@
           "mechanism": "wallet-hook",
           "expectedOutcome": "INVALID",
           "summary": "Changed one character of the issuer's signature",
-          "exchangeId": "8d0fb6e9-2d06-416a-9b77-6f335be68d94",
+          "exchangeId": "fe6054d0-8ae6-46c5-b87e-95063e5545d1",
           "observedOutcome": "INVALID",
           "detected": true
         },
@@ -1034,16 +1032,16 @@
           "reason": "Issuer signature: signature verification failed",
           "comparable": true,
           "agrees": true,
-          "exchangeId": "1dd33ede-2c7a-4fbb-b831-eeef456da850"
+          "exchangeId": "75aeeca2-a269-4be9-8448-558028f0f821"
         },
         "prediction": {
           "status": "supported",
           "reasons": []
         },
         "sequence": "sequenceDiagram\n  participant P as Playground<br/>(BFF)\n  participant I as Inji Certify<br/>(behind the Protocol Tap)\n  participant W as Mock wallet<br/>(wallet)\n  participant L as Mock wallet OpenID4VP code<br/>(inside the wallet, not observable)\n  participant V as Inji Verify<br/>(behind the Protocol Tap)\n  P->>I: Credential offer · 200\n  P-)W: Credential offer (QR / link)\n  W->>I: Credential offer · 200\n  W->>I: Issuer metadata · 200\n  W->>I: Authorization server metadata · 200\n  W->>I: Token exchange · 200\n  W->>I: Credential request · 200\n  P->>V: Create VP request · 201\n  P-)W: Authorization request (QR / link)\n  W->>V: Request object · 200\n  W->>V: DID resolution · 200\n  W--)L: Request to library (inferred)\n  Note over L: T-SIG-FLIP: Changed one character of the issuer's signature\n  L--)W: vp_token built and signed (inferred)\n  W->>V: TAMPERED · Presentation response · 200\n  P->>V: Status poll · 200\n  P->>V: Verification result · 200\n  Note over P: Second opinion from the other verifier · 200 (outside the protocol)",
-        "inspectorUrl": "http://localhost:8100/runs/84441dfa-e2b0-4da9-806d-28507a053320?view=inspector"
+        "inspectorUrl": "http://localhost:8100/runs/c5119769-0d55-4cbd-b3a1-6917ed96a41f?view=inspector"
       },
-      "durationMs": 1012
+      "durationMs": 1011
     },
     {
       "key": "inji-certify → mock-wallet → inji-verify · ldp_vc · T-SIG-FLIP · expect INVALID",
@@ -1063,13 +1061,13 @@
         "verifierId": "inji-verify",
         "format": "ldp_vc"
       },
-      "status": "pass",
-      "runId": "84a47e5a-94d2-4ba9-964b-1a0a365ae1f1",
+      "status": "fail",
+      "runId": "73e03fcd-a701-4008-960f-fd768c3d39e4",
       "report": {
-        "runId": "84a47e5a-94d2-4ba9-964b-1a0a365ae1f1",
-        "createdAt": "2026-12-09T04:58:02.420Z",
-        "finishedAt": "2026-12-09T04:58:03.051Z",
-        "durationMs": 631,
+        "runId": "73e03fcd-a701-4008-960f-fd768c3d39e4",
+        "createdAt": "2026-12-10T08:58:49.772Z",
+        "finishedAt": "2026-12-10T08:59:10.091Z",
+        "durationMs": 20319,
         "mode": "full",
         "issuer": {
           "role": "issuer",
@@ -1091,20 +1089,23 @@
         },
         "format": "ldp_vc",
         "credentialConfigurationId": "FarmerCredential",
-        "proofType": "Ed25519Signature2020",
         "grantType": "pre-authorized_code",
         "presentationFlow": "cross-device-qr",
         "expectedOutcome": "INVALID",
-        "observedOutcome": "INVALID",
-        "verdict": "PASS",
-        "passed": true,
+        "verdict": "FAIL",
+        "passed": false,
+        "error": {
+          "step": "oid4vci.credential",
+          "message": "POST https://certify.localhost:8443/v1/certify/issuance/credential failed: The operation was aborted due to timeout",
+          "status": 502
+        },
         "steps": [
           {
             "phase": "issuing",
             "step": "offer_prepared",
             "status": "done",
             "evidenceKind": "adapter",
-            "durationMs": 19
+            "durationMs": 21
           },
           {
             "phase": "issuing",
@@ -1118,88 +1119,68 @@
             "step": "oid4vci.token",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 37
+            "durationMs": 31
           },
           {
             "phase": "issuing",
             "step": "oid4vci.credential",
-            "status": "done",
-            "evidenceKind": "tap",
-            "durationMs": 182
+            "status": "failed",
+            "durationMs": 20253
           },
           {
             "phase": "holding",
             "step": "credential_held",
-            "status": "done",
-            "evidenceKind": "adapter",
-            "durationMs": 2
+            "status": "skipped",
+            "durationMs": 0
           },
           {
             "phase": "presenting",
             "step": "request_created",
-            "status": "done",
-            "evidenceKind": "adapter",
-            "durationMs": 11
+            "status": "skipped",
+            "durationMs": 0
           },
           {
             "phase": "presenting",
             "step": "request_delivered",
-            "status": "done",
-            "evidenceKind": "tap",
-            "durationMs": 11
+            "status": "skipped",
+            "durationMs": 0
           },
           {
             "phase": "presenting",
             "step": "oid4vp.request_object",
-            "status": "done",
-            "evidenceKind": "tap",
+            "status": "skipped",
             "durationMs": 0
           },
           {
             "phase": "presenting",
             "step": "oid4vp.response",
-            "status": "done",
-            "evidenceKind": "tap",
-            "durationMs": 35
+            "status": "skipped",
+            "durationMs": 0
           },
           {
             "phase": "verifying",
             "step": "verify.result",
-            "status": "done",
-            "evidenceKind": "adapter",
-            "durationMs": 320
+            "status": "skipped",
+            "durationMs": 0
           }
         ],
         "correlation": "exact",
-        "findings": [
-          {
-            "id": "4de5c744-29d1-4335-8ae2-efa1c02fce75",
-            "checkId": "TAMPER-001",
-            "stage": "verification",
-            "severity": "PASS",
-            "message": "Inji Verify rejected the T-SIG-FLIP presentation as expected",
-            "specRef": "Playground tamper catalogue (plan §13)",
-            "exchangeId": "84da3fe9-796f-4b37-a0bf-dceb0a54ee9b"
-          }
-        ],
+        "findings": [],
         "tamper": {
           "id": "T-SIG-FLIP",
           "label": "Broken signature",
           "mechanism": "wallet-hook",
           "expectedOutcome": "INVALID",
-          "summary": "Changed one character of the issuer's signature",
-          "exchangeId": "84da3fe9-796f-4b37-a0bf-dceb0a54ee9b",
-          "observedOutcome": "INVALID",
-          "detected": true
+          "detected": null
         },
         "prediction": {
           "status": "supported",
           "reasons": []
         },
-        "sequence": "sequenceDiagram\n  participant P as Playground<br/>(BFF)\n  participant I as Inji Certify<br/>(behind the Protocol Tap)\n  participant W as Mock wallet<br/>(wallet)\n  participant L as Mock wallet OpenID4VP code<br/>(inside the wallet, not observable)\n  participant V as Inji Verify<br/>(behind the Protocol Tap)\n  P->>I: Credential offer · 200\n  P-)W: Credential offer (QR / link)\n  W->>I: Credential offer · 200\n  W->>I: Issuer metadata · 200\n  W->>I: Authorization server metadata · 200\n  W->>I: Token exchange · 200\n  W->>I: Credential request · 200\n  P->>V: Create VP request · 201\n  P-)W: Authorization request (QR / link)\n  W->>V: Request object · 200\n  W->>V: DID resolution · 200\n  W--)L: Request to library (inferred)\n  Note over L: T-SIG-FLIP: Changed one character of the issuer's signature\n  L--)W: vp_token built and signed (inferred)\n  W->>V: TAMPERED · Presentation response · 200\n  P->>V: Status poll · 200\n  P->>V: Verification result · 200",
-        "inspectorUrl": "http://localhost:8100/runs/84a47e5a-94d2-4ba9-964b-1a0a365ae1f1?view=inspector"
+        "sequence": "sequenceDiagram\n  participant P as Playground<br/>(BFF)\n  participant I as Inji Certify<br/>(behind the Protocol Tap)\n  participant W as Mock wallet<br/>(wallet)\n  P->>I: Credential offer · 200\n  P-)W: Credential offer (QR / link)\n  W->>I: Credential offer · 200\n  W->>I: Issuer metadata · 200\n  W->>I: Authorization server metadata · 200\n  W->>I: Token exchange · 200",
+        "inspectorUrl": "http://localhost:8100/runs/73e03fcd-a701-4008-960f-fd768c3d39e4?view=inspector"
       },
-      "durationMs": 1008
+      "durationMs": 21046
     },
     {
       "key": "inji-certify → mock-wallet → inji-verify · vc+sd-jwt · T-CLAIM-EDIT · expect INVALID",
@@ -1220,12 +1201,12 @@
         "format": "vc+sd-jwt"
       },
       "status": "pass",
-      "runId": "dc906727-7c34-4a4d-8368-4f4f5702f69f",
+      "runId": "ccdc7de0-653d-46b4-8a7e-fb1122238a20",
       "report": {
-        "runId": "dc906727-7c34-4a4d-8368-4f4f5702f69f",
-        "createdAt": "2026-12-09T04:58:03.429Z",
-        "finishedAt": "2026-12-09T04:58:03.636Z",
-        "durationMs": 207,
+        "runId": "ccdc7de0-653d-46b4-8a7e-fb1122238a20",
+        "createdAt": "2026-12-10T08:59:10.819Z",
+        "finishedAt": "2026-12-10T08:59:11.052Z",
+        "durationMs": 233,
         "mode": "full",
         "issuer": {
           "role": "issuer",
@@ -1260,49 +1241,49 @@
             "step": "offer_prepared",
             "status": "done",
             "evidenceKind": "adapter",
-            "durationMs": 19
+            "durationMs": 44
           },
           {
             "phase": "issuing",
             "step": "offer_delivered",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 6
+            "durationMs": 5
           },
           {
             "phase": "issuing",
             "step": "oid4vci.token",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 35
+            "durationMs": 36
           },
           {
             "phase": "issuing",
             "step": "oid4vci.credential",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 67
+            "durationMs": 52
           },
           {
             "phase": "holding",
             "step": "credential_held",
             "status": "done",
             "evidenceKind": "adapter",
-            "durationMs": 0
+            "durationMs": 2
           },
           {
             "phase": "presenting",
             "step": "request_created",
             "status": "done",
             "evidenceKind": "adapter",
-            "durationMs": 12
+            "durationMs": 16
           },
           {
             "phase": "presenting",
             "step": "request_delivered",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 11
+            "durationMs": 15
           },
           {
             "phase": "presenting",
@@ -1316,35 +1297,35 @@
             "step": "oid4vp.response",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 30
+            "durationMs": 28
           },
           {
             "phase": "verifying",
             "step": "verify.result",
             "status": "done",
             "evidenceKind": "adapter",
-            "durationMs": 18
+            "durationMs": 22
           }
         ],
         "correlation": "exact",
         "findings": [
           {
-            "id": "4f0f89d6-00f2-40a0-8df7-97eed24e6f58",
+            "id": "0719b8ec-d229-44d2-8ef5-ed2e6a5b3713",
             "checkId": "VER-002",
             "stage": "verification",
             "severity": "INFO",
             "message": "Second opinion agrees: Inji Verify and Mock verifier both say Invalid",
             "specRef": "Playground differential verification (plan §12)",
-            "exchangeId": "ab389e66-8871-42c5-8a79-796e11880482"
+            "exchangeId": "55a85c5b-c809-44b0-9385-2f6e4409d0f1"
           },
           {
-            "id": "8090a0be-26d7-4842-a72d-b99c41ff40e9",
+            "id": "7d18d411-8b54-4587-8810-1f6753666c8b",
             "checkId": "TAMPER-001",
             "stage": "verification",
             "severity": "PASS",
             "message": "Inji Verify rejected the T-CLAIM-EDIT presentation as expected",
             "specRef": "Playground tamper catalogue (plan §13)",
-            "exchangeId": "2d772fda-56e3-4213-bb2b-9bf42177f9c7"
+            "exchangeId": "02560601-02d0-4dbf-b6cf-536fb919eb72"
           }
         ],
         "tamper": {
@@ -1353,7 +1334,7 @@
           "mechanism": "wallet-hook",
           "expectedOutcome": "INVALID",
           "summary": "Changed one claim value after issuance",
-          "exchangeId": "2d772fda-56e3-4213-bb2b-9bf42177f9c7",
+          "exchangeId": "02560601-02d0-4dbf-b6cf-536fb919eb72",
           "observedOutcome": "INVALID",
           "detected": true
         },
@@ -1402,16 +1383,16 @@
           "reason": "Disclosures: Not committed to by the issuer: gender",
           "comparable": true,
           "agrees": true,
-          "exchangeId": "ab389e66-8871-42c5-8a79-796e11880482"
+          "exchangeId": "55a85c5b-c809-44b0-9385-2f6e4409d0f1"
         },
         "prediction": {
           "status": "supported",
           "reasons": []
         },
         "sequence": "sequenceDiagram\n  participant P as Playground<br/>(BFF)\n  participant I as Inji Certify<br/>(behind the Protocol Tap)\n  participant W as Mock wallet<br/>(wallet)\n  participant L as Mock wallet OpenID4VP code<br/>(inside the wallet, not observable)\n  participant V as Inji Verify<br/>(behind the Protocol Tap)\n  P->>I: Credential offer · 200\n  P-)W: Credential offer (QR / link)\n  W->>I: Credential offer · 200\n  W->>I: Issuer metadata · 200\n  W->>I: Authorization server metadata · 200\n  W->>I: Token exchange · 200\n  W->>I: Credential request · 200\n  P->>V: Create VP request · 201\n  P-)W: Authorization request (QR / link)\n  W->>V: Request object · 200\n  W->>V: DID resolution · 200\n  W--)L: Request to library (inferred)\n  Note over L: T-CLAIM-EDIT: Changed one claim value after issuance\n  L--)W: vp_token built and signed (inferred)\n  W->>V: TAMPERED · Presentation response · 200\n  P->>V: Status poll · 200\n  P->>V: Verification result · 200\n  Note over P: Second opinion from the other verifier · 200 (outside the protocol)",
-        "inspectorUrl": "http://localhost:8100/runs/dc906727-7c34-4a4d-8368-4f4f5702f69f?view=inspector"
+        "inspectorUrl": "http://localhost:8100/runs/ccdc7de0-653d-46b4-8a7e-fb1122238a20?view=inspector"
       },
-      "durationMs": 1010
+      "durationMs": 1011
     },
     {
       "key": "inji-certify → mock-wallet → inji-verify · ldp_vc · T-CLAIM-EDIT · expect INVALID",
@@ -1431,13 +1412,13 @@
         "verifierId": "inji-verify",
         "format": "ldp_vc"
       },
-      "status": "pass",
-      "runId": "72f9e8ba-fb32-4b03-b401-4bad137b0a62",
+      "status": "fail",
+      "runId": "3f106ee9-aa8b-435d-b23b-3b6dec7930a0",
       "report": {
-        "runId": "72f9e8ba-fb32-4b03-b401-4bad137b0a62",
-        "createdAt": "2026-12-09T04:58:04.438Z",
-        "finishedAt": "2026-12-09T04:58:05.048Z",
-        "durationMs": 610,
+        "runId": "3f106ee9-aa8b-435d-b23b-3b6dec7930a0",
+        "createdAt": "2026-12-10T08:59:11.830Z",
+        "finishedAt": "2026-12-10T08:59:36.378Z",
+        "durationMs": 24548,
         "mode": "full",
         "issuer": {
           "role": "issuer",
@@ -1463,16 +1444,19 @@
         "grantType": "pre-authorized_code",
         "presentationFlow": "cross-device-qr",
         "expectedOutcome": "INVALID",
-        "observedOutcome": "INVALID",
-        "verdict": "PASS",
-        "passed": true,
+        "verdict": "FAIL",
+        "passed": false,
+        "error": {
+          "step": "verify.result",
+          "message": "GET http://127.0.0.1:3003/v1/verify/vp-result/txn_3f106ee9aa8b435db23b3b6dec7930a0 failed: The operation was aborted due to timeout"
+        },
         "steps": [
           {
             "phase": "issuing",
             "step": "offer_prepared",
             "status": "done",
             "evidenceKind": "adapter",
-            "durationMs": 19
+            "durationMs": 20
           },
           {
             "phase": "issuing",
@@ -1486,21 +1470,21 @@
             "step": "oid4vci.token",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 34
+            "durationMs": 33
           },
           {
             "phase": "issuing",
             "step": "oid4vci.credential",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 178
+            "durationMs": 4284
           },
           {
             "phase": "holding",
             "step": "credential_held",
             "status": "done",
             "evidenceKind": "adapter",
-            "durationMs": 1
+            "durationMs": 2
           },
           {
             "phase": "presenting",
@@ -1514,7 +1498,7 @@
             "step": "request_delivered",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 11
+            "durationMs": 15
           },
           {
             "phase": "presenting",
@@ -1528,46 +1512,34 @@
             "step": "oid4vp.response",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 35
+            "durationMs": 163
           },
           {
             "phase": "verifying",
             "step": "verify.result",
-            "status": "done",
-            "evidenceKind": "adapter",
-            "durationMs": 301
+            "status": "failed",
+            "durationMs": 20002
           }
         ],
         "correlation": "exact",
-        "findings": [
-          {
-            "id": "0091d1d5-3c05-4c80-a4b3-daf361a9483d",
-            "checkId": "TAMPER-001",
-            "stage": "verification",
-            "severity": "PASS",
-            "message": "Inji Verify rejected the T-CLAIM-EDIT presentation as expected",
-            "specRef": "Playground tamper catalogue (plan §13)",
-            "exchangeId": "08946a2d-1166-4b8d-add1-293ac21ed0f7"
-          }
-        ],
+        "findings": [],
         "tamper": {
           "id": "T-CLAIM-EDIT",
           "label": "Edited claim",
           "mechanism": "wallet-hook",
           "expectedOutcome": "INVALID",
           "summary": "Changed one claim value after issuance",
-          "exchangeId": "08946a2d-1166-4b8d-add1-293ac21ed0f7",
-          "observedOutcome": "INVALID",
-          "detected": true
+          "exchangeId": "38e96cf6-85ca-4582-ad63-5fd696204466",
+          "detected": null
         },
         "prediction": {
           "status": "supported",
           "reasons": []
         },
-        "sequence": "sequenceDiagram\n  participant P as Playground<br/>(BFF)\n  participant I as Inji Certify<br/>(behind the Protocol Tap)\n  participant W as Mock wallet<br/>(wallet)\n  participant L as Mock wallet OpenID4VP code<br/>(inside the wallet, not observable)\n  participant V as Inji Verify<br/>(behind the Protocol Tap)\n  P->>I: Credential offer · 200\n  P-)W: Credential offer (QR / link)\n  W->>I: Credential offer · 200\n  W->>I: Issuer metadata · 200\n  W->>I: Authorization server metadata · 200\n  W->>I: Token exchange · 200\n  W->>I: Credential request · 200\n  P->>V: Create VP request · 201\n  P-)W: Authorization request (QR / link)\n  W->>V: Request object · 200\n  W->>V: DID resolution · 200\n  W--)L: Request to library (inferred)\n  Note over L: T-CLAIM-EDIT: Changed one claim value after issuance\n  L--)W: vp_token built and signed (inferred)\n  W->>V: TAMPERED · Presentation response · 200\n  P->>V: Status poll · 200\n  P->>V: Verification result · 200",
-        "inspectorUrl": "http://localhost:8100/runs/72f9e8ba-fb32-4b03-b401-4bad137b0a62?view=inspector"
+        "sequence": "sequenceDiagram\n  participant P as Playground<br/>(BFF)\n  participant I as Inji Certify<br/>(behind the Protocol Tap)\n  participant W as Mock wallet<br/>(wallet)\n  participant L as Mock wallet OpenID4VP code<br/>(inside the wallet, not observable)\n  participant V as Inji Verify<br/>(behind the Protocol Tap)\n  P->>I: Credential offer · 200\n  P-)W: Credential offer (QR / link)\n  W->>I: Credential offer · 200\n  W->>I: Issuer metadata · 200\n  W->>I: Authorization server metadata · 200\n  W->>I: Token exchange · 200\n  W->>I: Credential request · 200\n  P->>V: Create VP request · 201\n  P-)W: Authorization request (QR / link)\n  W->>V: Request object · 200\n  W->>V: DID resolution · 200\n  W--)L: Request to library (inferred)\n  Note over L: T-CLAIM-EDIT: Changed one claim value after issuance\n  L--)W: vp_token built and signed (inferred)\n  W->>V: TAMPERED · Presentation response · 200\n  P->>V: Status poll · 200",
+        "inspectorUrl": "http://localhost:8100/runs/3f106ee9-aa8b-435d-b23b-3b6dec7930a0?view=inspector"
       },
-      "durationMs": 1008
+      "durationMs": 25054
     },
     {
       "key": "inji-certify → mock-wallet → inji-verify · vc+sd-jwt · T-EXPIRED · expect EXPIRED",
@@ -1588,12 +1560,12 @@
         "format": "vc+sd-jwt"
       },
       "status": "pass",
-      "runId": "db6d7ece-0b0a-47e7-bf38-cee5f91c7663",
+      "runId": "3643b1ac-81c6-4325-a20a-0e845fc30cd1",
       "report": {
-        "runId": "db6d7ece-0b0a-47e7-bf38-cee5f91c7663",
-        "createdAt": "2026-12-09T04:58:05.447Z",
-        "finishedAt": "2026-12-09T04:58:05.643Z",
-        "durationMs": 196,
+        "runId": "3643b1ac-81c6-4325-a20a-0e845fc30cd1",
+        "createdAt": "2026-12-10T08:59:36.883Z",
+        "finishedAt": "2026-12-10T08:59:37.140Z",
+        "durationMs": 257,
         "mode": "full",
         "issuer": {
           "role": "issuer",
@@ -1628,28 +1600,28 @@
             "step": "offer_prepared",
             "status": "done",
             "evidenceKind": "adapter",
-            "durationMs": 18
+            "durationMs": 19
           },
           {
             "phase": "issuing",
             "step": "offer_delivered",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 7
+            "durationMs": 8
           },
           {
             "phase": "issuing",
             "step": "oid4vci.token",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 33
+            "durationMs": 32
           },
           {
             "phase": "issuing",
             "step": "oid4vci.credential",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 46
+            "durationMs": 45
           },
           {
             "phase": "holding",
@@ -1663,14 +1635,14 @@
             "step": "request_created",
             "status": "done",
             "evidenceKind": "adapter",
-            "durationMs": 13
+            "durationMs": 12
           },
           {
             "phase": "presenting",
             "step": "request_delivered",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 11
+            "durationMs": 13
           },
           {
             "phase": "presenting",
@@ -1684,29 +1656,29 @@
             "step": "oid4vp.response",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 28
+            "durationMs": 42
           },
           {
             "phase": "verifying",
             "step": "verify.result",
             "status": "done",
             "evidenceKind": "adapter",
-            "durationMs": 27
+            "durationMs": 74
           }
         ],
         "correlation": "exact",
         "findings": [
           {
-            "id": "c02c64ba-b55d-42bb-ae40-6946176541ef",
+            "id": "48cbf681-77bf-4351-b037-600f6fe4ef58",
             "checkId": "VER-002",
             "stage": "verification",
             "severity": "INFO",
             "message": "Second opinion agrees: Inji Verify and Mock verifier both say Valid but expired",
             "specRef": "Playground differential verification (plan §12)",
-            "exchangeId": "af66b69f-2f1d-4eca-a424-044adff98527"
+            "exchangeId": "0189742a-1a04-4449-88f6-1c390e41eaeb"
           },
           {
-            "id": "7c44de41-dc5f-4e76-a84f-a3fb23fef86f",
+            "id": "8854cbf8-b87e-47bc-b2b0-0ee19f4696de",
             "checkId": "TAMPER-001",
             "stage": "verification",
             "severity": "PASS",
@@ -1768,7 +1740,7 @@
           "reason": "Validity period: Expired at 2025-01-01T00:00:00.000Z",
           "comparable": true,
           "agrees": true,
-          "exchangeId": "af66b69f-2f1d-4eca-a424-044adff98527"
+          "exchangeId": "0189742a-1a04-4449-88f6-1c390e41eaeb"
         },
         "prediction": {
           "status": "supported",
@@ -1781,9 +1753,9 @@
           ]
         },
         "sequence": "sequenceDiagram\n  participant P as Playground<br/>(BFF)\n  participant I as Inji Certify<br/>(behind the Protocol Tap)\n  participant W as Mock wallet<br/>(wallet)\n  participant L as Mock wallet OpenID4VP code<br/>(inside the wallet, not observable)\n  participant V as Inji Verify<br/>(behind the Protocol Tap)\n  Note over I: T-EXPIRED: Issued FarmerCredentialSdJwtExpired (signed with validity in the past) instead of FarmerCredentialSdJwt\n  P->>I: Credential offer · 200\n  P-)W: Credential offer (QR / link)\n  W->>I: Credential offer · 200\n  W->>I: Issuer metadata · 200\n  W->>I: Authorization server metadata · 200\n  W->>I: Token exchange · 200\n  W->>I: Credential request · 200\n  P->>V: Create VP request · 201\n  P-)W: Authorization request (QR / link)\n  W->>V: Request object · 200\n  W->>V: DID resolution · 200\n  W--)L: Request to library (inferred)\n  L--)W: vp_token built and signed (inferred)\n  W->>V: Presentation response · 200\n  P->>V: Status poll · 200\n  P->>V: Verification result · 200\n  Note over P: Second opinion from the other verifier · 200 (outside the protocol)",
-        "inspectorUrl": "http://localhost:8100/runs/db6d7ece-0b0a-47e7-bf38-cee5f91c7663?view=inspector"
+        "inspectorUrl": "http://localhost:8100/runs/3643b1ac-81c6-4325-a20a-0e845fc30cd1?view=inspector"
       },
-      "durationMs": 1008
+      "durationMs": 1007
     },
     {
       "key": "inji-certify → mock-wallet → inji-verify · ldp_vc · T-EXPIRED · expect EXPIRED",
@@ -1803,13 +1775,13 @@
         "verifierId": "inji-verify",
         "format": "ldp_vc"
       },
-      "status": "pass",
-      "runId": "b36c64ec-5614-40b3-afeb-c34e8e39f903",
+      "status": "fail",
+      "runId": "1336637e-9d0a-48e4-bdba-deb5a8296425",
       "report": {
-        "runId": "b36c64ec-5614-40b3-afeb-c34e8e39f903",
-        "createdAt": "2026-12-09T04:58:06.454Z",
-        "finishedAt": "2026-12-09T04:58:07.078Z",
-        "durationMs": 624,
+        "runId": "1336637e-9d0a-48e4-bdba-deb5a8296425",
+        "createdAt": "2026-12-10T08:59:37.890Z",
+        "finishedAt": "2026-12-10T09:00:05.415Z",
+        "durationMs": 27525,
         "mode": "full",
         "issuer": {
           "role": "issuer",
@@ -1835,16 +1807,19 @@
         "grantType": "pre-authorized_code",
         "presentationFlow": "cross-device-qr",
         "expectedOutcome": "EXPIRED",
-        "observedOutcome": "EXPIRED",
-        "verdict": "PASS",
-        "passed": true,
+        "verdict": "FAIL",
+        "passed": false,
+        "error": {
+          "step": "verify.result",
+          "message": "GET http://127.0.0.1:3003/v1/verify/vp-result/txn_1336637e9d0a48e4bdbadeb5a8296425 failed: The operation was aborted due to timeout"
+        },
         "steps": [
           {
             "phase": "issuing",
             "step": "offer_prepared",
             "status": "done",
             "evidenceKind": "adapter",
-            "durationMs": 17
+            "durationMs": 19
           },
           {
             "phase": "issuing",
@@ -1858,35 +1833,35 @@
             "step": "oid4vci.token",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 35
+            "durationMs": 28
           },
           {
             "phase": "issuing",
             "step": "oid4vci.credential",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 201
+            "durationMs": 7394
           },
           {
             "phase": "holding",
             "step": "credential_held",
             "status": "done",
             "evidenceKind": "adapter",
-            "durationMs": 2
+            "durationMs": 1
           },
           {
             "phase": "presenting",
             "step": "request_created",
             "status": "done",
             "evidenceKind": "adapter",
-            "durationMs": 11
+            "durationMs": 14
           },
           {
             "phase": "presenting",
             "step": "request_delivered",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 9
+            "durationMs": 14
           },
           {
             "phase": "presenting",
@@ -1900,35 +1875,24 @@
             "step": "oid4vp.response",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 27
+            "durationMs": 40
           },
           {
             "phase": "verifying",
             "step": "verify.result",
-            "status": "done",
-            "evidenceKind": "adapter",
-            "durationMs": 307
+            "status": "failed",
+            "durationMs": 20001
           }
         ],
         "correlation": "exact",
-        "findings": [
-          {
-            "id": "b0af3345-ad95-46be-9f11-8f76825070d3",
-            "checkId": "TAMPER-001",
-            "stage": "verification",
-            "severity": "PASS",
-            "message": "Inji Verify rejected the T-EXPIRED presentation as expected",
-            "specRef": "Playground tamper catalogue (plan §13)"
-          }
-        ],
+        "findings": [],
         "tamper": {
           "id": "T-EXPIRED",
           "label": "Expired credential",
           "mechanism": "issuance-profile",
           "expectedOutcome": "EXPIRED",
           "summary": "Issued FarmerCredentialExpired (signed with validity in the past) instead of FarmerCredential",
-          "observedOutcome": "EXPIRED",
-          "detected": true
+          "detected": null
         },
         "prediction": {
           "status": "supported",
@@ -1940,10 +1904,10 @@
             }
           ]
         },
-        "sequence": "sequenceDiagram\n  participant P as Playground<br/>(BFF)\n  participant I as Inji Certify<br/>(behind the Protocol Tap)\n  participant W as Mock wallet<br/>(wallet)\n  participant L as Mock wallet OpenID4VP code<br/>(inside the wallet, not observable)\n  participant V as Inji Verify<br/>(behind the Protocol Tap)\n  Note over I: T-EXPIRED: Issued FarmerCredentialExpired (signed with validity in the past) instead of FarmerCredential\n  P->>I: Credential offer · 200\n  P-)W: Credential offer (QR / link)\n  W->>I: Credential offer · 200\n  W->>I: Issuer metadata · 200\n  W->>I: Authorization server metadata · 200\n  W->>I: Token exchange · 200\n  W->>I: Credential request · 200\n  P->>V: Create VP request · 201\n  P-)W: Authorization request (QR / link)\n  W->>V: Request object · 200\n  W->>V: DID resolution · 200\n  W--)L: Request to library (inferred)\n  L--)W: vp_token built and signed (inferred)\n  W->>V: Presentation response · 200\n  P->>V: Status poll · 200\n  P->>V: Verification result · 200",
-        "inspectorUrl": "http://localhost:8100/runs/b36c64ec-5614-40b3-afeb-c34e8e39f903?view=inspector"
+        "sequence": "sequenceDiagram\n  participant P as Playground<br/>(BFF)\n  participant I as Inji Certify<br/>(behind the Protocol Tap)\n  participant W as Mock wallet<br/>(wallet)\n  participant L as Mock wallet OpenID4VP code<br/>(inside the wallet, not observable)\n  participant V as Inji Verify<br/>(behind the Protocol Tap)\n  Note over I: T-EXPIRED: Issued FarmerCredentialExpired (signed with validity in the past) instead of FarmerCredential\n  P->>I: Credential offer · 200\n  P-)W: Credential offer (QR / link)\n  W->>I: Credential offer · 200\n  W->>I: Issuer metadata · 200\n  W->>I: Authorization server metadata · 200\n  W->>I: Token exchange · 200\n  W->>I: Credential request · 200\n  P->>V: Create VP request · 201\n  P-)W: Authorization request (QR / link)\n  W->>V: Request object · 200\n  W->>V: DID resolution · 200\n  P->>V: Status poll · 200\n  W--)L: Request to library (inferred)\n  L--)W: vp_token built and signed (inferred)\n  W->>V: Presentation response · 200",
+        "inspectorUrl": "http://localhost:8100/runs/1336637e-9d0a-48e4-bdba-deb5a8296425?view=inspector"
       },
-      "durationMs": 1009
+      "durationMs": 28059
     },
     {
       "key": "inji-certify → mock-wallet → inji-verify · vc+sd-jwt · T-WRONG-TYPE · expect INVALID",
@@ -1965,12 +1929,12 @@
       },
       "knownGap": "gap 1: Inji Verify accepts a wrong credential type",
       "status": "known-gap",
-      "runId": "8598a448-c949-4116-8777-ae7ea604de55",
+      "runId": "d0fe935f-7a08-4a23-ad8c-2340e5dd5bd4",
       "report": {
-        "runId": "8598a448-c949-4116-8777-ae7ea604de55",
-        "createdAt": "2026-12-09T04:58:07.463Z",
-        "finishedAt": "2026-12-09T04:58:07.686Z",
-        "durationMs": 223,
+        "runId": "d0fe935f-7a08-4a23-ad8c-2340e5dd5bd4",
+        "createdAt": "2026-12-10T09:00:05.949Z",
+        "finishedAt": "2026-12-10T09:00:06.144Z",
+        "durationMs": 195,
         "mode": "full",
         "issuer": {
           "role": "issuer",
@@ -2009,35 +1973,35 @@
             "step": "offer_prepared",
             "status": "done",
             "evidenceKind": "adapter",
-            "durationMs": 17
+            "durationMs": 19
           },
           {
             "phase": "issuing",
             "step": "offer_delivered",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 6
+            "durationMs": 8
           },
           {
             "phase": "issuing",
             "step": "oid4vci.token",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 27
+            "durationMs": 33
           },
           {
             "phase": "issuing",
             "step": "oid4vci.credential",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 79
+            "durationMs": 42
           },
           {
             "phase": "holding",
             "step": "credential_held",
             "status": "done",
             "evidenceKind": "adapter",
-            "durationMs": 0
+            "durationMs": 1
           },
           {
             "phase": "presenting",
@@ -2065,7 +2029,7 @@
             "step": "oid4vp.response",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 35
+            "durationMs": 31
           },
           {
             "phase": "verifying",
@@ -2078,22 +2042,22 @@
         "correlation": "exact",
         "findings": [
           {
-            "id": "58ff8ed9-d70c-48df-8b78-b766855842a5",
+            "id": "ad2c1351-8ed2-4c95-8ba9-3015bb9a22c1",
             "checkId": "VER-002",
             "stage": "verification",
             "severity": "INFO",
             "message": "Second opinion on the presented credential alone: Mock verifier says Valid. Not compared with Inji Verify's Valid: this run is judged on presentation checks (requested type, holder binding, nonce) that a credential-only check does not make",
             "specRef": "Playground differential verification (plan §12)",
-            "exchangeId": "685871e1-3024-44fa-ba4f-aeab71ea8f29"
+            "exchangeId": "45a77809-5596-48a7-9c63-37a90918f5c4"
           },
           {
-            "id": "8a7c7c65-55f0-472b-9f86-b786c9f06b34",
+            "id": "8ea1d022-f3fb-4e0d-a0c7-d96830f4b90f",
             "checkId": "TAMPER-001",
             "stage": "verification",
             "severity": "FAIL",
             "message": "Inji Verify accepted a presentation the playground had tampered with (T-WRONG-TYPE wrong credential type)",
             "specRef": "Playground tamper catalogue (plan §13)",
-            "exchangeId": "d9cdd49d-c5a3-4910-b160-fde6067e5a3e"
+            "exchangeId": "5d3525e9-68c0-44c6-ae78-d2dc28b5b942"
           }
         ],
         "tamper": {
@@ -2102,7 +2066,7 @@
           "mechanism": "wallet-hook",
           "expectedOutcome": "INVALID",
           "summary": "Presented a credential that does not satisfy the request",
-          "exchangeId": "d9cdd49d-c5a3-4910-b160-fde6067e5a3e",
+          "exchangeId": "5d3525e9-68c0-44c6-ae78-d2dc28b5b942",
           "observedOutcome": "VALID",
           "detected": false
         },
@@ -2150,7 +2114,7 @@
           ],
           "comparable": false,
           "agrees": true,
-          "exchangeId": "685871e1-3024-44fa-ba4f-aeab71ea8f29"
+          "exchangeId": "45a77809-5596-48a7-9c63-37a90918f5c4"
         },
         "prediction": {
           "status": "supported",
@@ -2162,9 +2126,9 @@
           ]
         },
         "sequence": "sequenceDiagram\n  participant P as Playground<br/>(BFF)\n  participant I as Inji Certify<br/>(behind the Protocol Tap)\n  participant W as Mock wallet<br/>(wallet)\n  participant L as Mock wallet OpenID4VP code<br/>(inside the wallet, not observable)\n  participant V as Inji Verify<br/>(behind the Protocol Tap)\n  P->>I: Credential offer · 200\n  P-)W: Credential offer (QR / link)\n  W->>I: Credential offer · 200\n  W->>I: Issuer metadata · 200\n  W->>I: Authorization server metadata · 200\n  W->>I: Token exchange · 200\n  W->>I: Credential request · 200\n  P->>V: Create VP request · 201\n  P-)W: Authorization request (QR / link)\n  W->>V: Request object · 200\n  W->>V: DID resolution · 200\n  W--)L: Request to library (inferred)\n  Note over L: T-WRONG-TYPE: Presented a credential that does not satisfy the request\n  L--)W: vp_token built and signed (inferred)\n  W->>V: TAMPERED · Presentation response · 200\n  P->>V: Status poll · 200\n  P->>V: Verification result · 200\n  Note over P: Second opinion from the other verifier · 200 (outside the protocol)",
-        "inspectorUrl": "http://localhost:8100/runs/8598a448-c949-4116-8777-ae7ea604de55?view=inspector"
+        "inspectorUrl": "http://localhost:8100/runs/d0fe935f-7a08-4a23-ad8c-2340e5dd5bd4?view=inspector"
       },
-      "durationMs": 1007
+      "durationMs": 1010
     },
     {
       "key": "inji-certify → mock-wallet → inji-verify · ldp_vc · T-WRONG-TYPE · expect INVALID",
@@ -2186,12 +2150,12 @@
       },
       "knownGap": "gap 1: Inji Verify accepts a wrong credential type",
       "status": "known-gap",
-      "runId": "44039758-ad5d-4578-afcb-bb0df784df05",
+      "runId": "1034cc1d-49eb-4458-9be9-9047e08bb75f",
       "report": {
-        "runId": "44039758-ad5d-4578-afcb-bb0df784df05",
-        "createdAt": "2026-12-09T04:58:08.470Z",
-        "finishedAt": "2026-12-09T04:58:09.037Z",
-        "durationMs": 567,
+        "runId": "1034cc1d-49eb-4458-9be9-9047e08bb75f",
+        "createdAt": "2026-12-10T09:00:06.959Z",
+        "finishedAt": "2026-12-10T09:00:32.554Z",
+        "durationMs": 25595,
         "mode": "full",
         "issuer": {
           "role": "issuer",
@@ -2217,12 +2181,11 @@
         "grantType": "pre-authorized_code",
         "presentationFlow": "cross-device-qr",
         "expectedOutcome": "INVALID",
-        "observedOutcome": "VALID",
         "verdict": "FAIL",
         "passed": false,
         "error": {
           "step": "verify.result",
-          "message": "Expected INVALID, verifier returned VALID"
+          "message": "GET http://127.0.0.1:3003/v1/verify/vp-result/txn_1034cc1d49eb44589be99047e08bb75f failed: The operation was aborted due to timeout"
         },
         "steps": [
           {
@@ -2230,28 +2193,28 @@
             "step": "offer_prepared",
             "status": "done",
             "evidenceKind": "adapter",
-            "durationMs": 16
+            "durationMs": 20
           },
           {
             "phase": "issuing",
             "step": "offer_delivered",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 6
+            "durationMs": 5
           },
           {
             "phase": "issuing",
             "step": "oid4vci.token",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 28
+            "durationMs": 31
           },
           {
             "phase": "issuing",
             "step": "oid4vci.credential",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 151
+            "durationMs": 5467
           },
           {
             "phase": "holding",
@@ -2272,7 +2235,7 @@
             "step": "request_delivered",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 11
+            "durationMs": 13
           },
           {
             "phase": "presenting",
@@ -2286,37 +2249,25 @@
             "step": "oid4vp.response",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 38
+            "durationMs": 36
           },
           {
             "phase": "verifying",
             "step": "verify.result",
-            "status": "done",
-            "evidenceKind": "adapter",
-            "durationMs": 293
+            "status": "failed",
+            "durationMs": 20001
           }
         ],
         "correlation": "exact",
-        "findings": [
-          {
-            "id": "8b5693eb-208f-476a-ab8d-7b32abdfdcf6",
-            "checkId": "TAMPER-001",
-            "stage": "verification",
-            "severity": "FAIL",
-            "message": "Inji Verify accepted a presentation the playground had tampered with (T-WRONG-TYPE wrong credential type)",
-            "specRef": "Playground tamper catalogue (plan §13)",
-            "exchangeId": "4aaa6037-478b-4a65-8a86-0f7e5c6b46c8"
-          }
-        ],
+        "findings": [],
         "tamper": {
           "id": "T-WRONG-TYPE",
           "label": "Wrong credential type",
           "mechanism": "wallet-hook",
           "expectedOutcome": "INVALID",
           "summary": "Presented a credential that does not satisfy the request",
-          "exchangeId": "4aaa6037-478b-4a65-8a86-0f7e5c6b46c8",
-          "observedOutcome": "VALID",
-          "detected": false
+          "exchangeId": "653f7122-e14b-42d7-9b5c-41b22bc1c8bd",
+          "detected": null
         },
         "prediction": {
           "status": "supported",
@@ -2327,10 +2278,10 @@
             }
           ]
         },
-        "sequence": "sequenceDiagram\n  participant P as Playground<br/>(BFF)\n  participant I as Inji Certify<br/>(behind the Protocol Tap)\n  participant W as Mock wallet<br/>(wallet)\n  participant L as Mock wallet OpenID4VP code<br/>(inside the wallet, not observable)\n  participant V as Inji Verify<br/>(behind the Protocol Tap)\n  P->>I: Credential offer · 200\n  P-)W: Credential offer (QR / link)\n  W->>I: Credential offer · 200\n  W->>I: Issuer metadata · 200\n  W->>I: Authorization server metadata · 200\n  W->>I: Token exchange · 200\n  W->>I: Credential request · 200\n  P->>V: Create VP request · 201\n  P-)W: Authorization request (QR / link)\n  W->>V: Request object · 200\n  W->>V: DID resolution · 200\n  P->>V: Status poll · 200\n  W--)L: Request to library (inferred)\n  Note over L: T-WRONG-TYPE: Presented a credential that does not satisfy the request\n  L--)W: vp_token built and signed (inferred)\n  W->>V: TAMPERED · Presentation response · 200\n  P->>V: Verification result · 200",
-        "inspectorUrl": "http://localhost:8100/runs/44039758-ad5d-4578-afcb-bb0df784df05?view=inspector"
+        "sequence": "sequenceDiagram\n  participant P as Playground<br/>(BFF)\n  participant I as Inji Certify<br/>(behind the Protocol Tap)\n  participant W as Mock wallet<br/>(wallet)\n  participant L as Mock wallet OpenID4VP code<br/>(inside the wallet, not observable)\n  participant V as Inji Verify<br/>(behind the Protocol Tap)\n  P->>I: Credential offer · 200\n  P-)W: Credential offer (QR / link)\n  W->>I: Credential offer · 200\n  W->>I: Issuer metadata · 200\n  W->>I: Authorization server metadata · 200\n  W->>I: Token exchange · 200\n  W->>I: Credential request · 200\n  P->>V: Create VP request · 201\n  P-)W: Authorization request (QR / link)\n  W->>V: Request object · 200\n  W->>V: DID resolution · 200\n  W--)L: Request to library (inferred)\n  Note over L: T-WRONG-TYPE: Presented a credential that does not satisfy the request\n  L--)W: vp_token built and signed (inferred)\n  W->>V: TAMPERED · Presentation response · 200\n  P->>V: Status poll · 200\n  P->>V: Verification result · 200",
+        "inspectorUrl": "http://localhost:8100/runs/1034cc1d-49eb-4458-9be9-9047e08bb75f?view=inspector"
       },
-      "durationMs": 1009
+      "durationMs": 26061
     },
     {
       "key": "inji-certify → mock-wallet → inji-verify · vc+sd-jwt · T-NONCE-REPLAY · expect INVALID",
@@ -2352,12 +2303,12 @@
       },
       "knownGap": "gap 2: Inji Verify does not check the SD-JWT key-binding nonce",
       "status": "known-gap",
-      "runId": "ad7e3d5b-3b74-4e1f-ae2c-1e36374875c9",
+      "runId": "f1fafe86-a003-458e-abb1-a6c13df61ed6",
       "report": {
-        "runId": "ad7e3d5b-3b74-4e1f-ae2c-1e36374875c9",
-        "createdAt": "2026-12-09T04:58:09.480Z",
-        "finishedAt": "2026-12-09T04:58:09.661Z",
-        "durationMs": 181,
+        "runId": "f1fafe86-a003-458e-abb1-a6c13df61ed6",
+        "createdAt": "2026-12-10T09:00:33.022Z",
+        "finishedAt": "2026-12-10T09:00:33.207Z",
+        "durationMs": 185,
         "mode": "full",
         "issuer": {
           "role": "issuer",
@@ -2396,28 +2347,28 @@
             "step": "offer_prepared",
             "status": "done",
             "evidenceKind": "adapter",
-            "durationMs": 19
+            "durationMs": 29
           },
           {
             "phase": "issuing",
             "step": "offer_delivered",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 5
+            "durationMs": 9
           },
           {
             "phase": "issuing",
             "step": "oid4vci.token",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 34
+            "durationMs": 28
           },
           {
             "phase": "issuing",
             "step": "oid4vci.credential",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 47
+            "durationMs": 41
           },
           {
             "phase": "holding",
@@ -2431,14 +2382,14 @@
             "step": "request_created",
             "status": "done",
             "evidenceKind": "adapter",
-            "durationMs": 10
+            "durationMs": 11
           },
           {
             "phase": "presenting",
             "step": "request_delivered",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 13
+            "durationMs": 16
           },
           {
             "phase": "presenting",
@@ -2452,35 +2403,35 @@
             "step": "oid4vp.response",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 26
+            "durationMs": 24
           },
           {
             "phase": "verifying",
             "step": "verify.result",
             "status": "done",
             "evidenceKind": "adapter",
-            "durationMs": 18
+            "durationMs": 19
           }
         ],
         "correlation": "exact",
         "findings": [
           {
-            "id": "1a1313fb-a37e-4b6b-abde-37bdf896a901",
+            "id": "76c7206c-3f92-40af-b8a8-25cc1c4aa52b",
             "checkId": "VER-002",
             "stage": "verification",
             "severity": "INFO",
             "message": "Second opinion on the presented credential alone: Mock verifier says Valid. Not compared with Inji Verify's Valid: this run is judged on presentation checks (requested type, holder binding, nonce) that a credential-only check does not make",
             "specRef": "Playground differential verification (plan §12)",
-            "exchangeId": "a1c512d7-9b07-47b1-ae8c-ed650f60e71d"
+            "exchangeId": "3ee6b93b-276a-4542-b029-e1d4ed0022c0"
           },
           {
-            "id": "cbe03445-ef0a-43b0-81e8-e8fed7832f19",
+            "id": "8e84dcff-333f-45b8-acb2-99f4f3eab1d0",
             "checkId": "TAMPER-001",
             "stage": "verification",
             "severity": "FAIL",
             "message": "Inji Verify accepted a presentation the playground had tampered with (T-NONCE-REPLAY replayed presentation)",
             "specRef": "Playground tamper catalogue (plan §13)",
-            "exchangeId": "41554f0a-f1e2-498e-a67f-b23e375bf116"
+            "exchangeId": "0be371ce-7fb7-46ce-8ed0-d6e8b50294e0"
           }
         ],
         "tamper": {
@@ -2489,8 +2440,8 @@
           "mechanism": "wallet-hook",
           "expectedOutcome": "INVALID",
           "summary": "Resubmitted a vp_token captured in an earlier run to this new request",
-          "exchangeId": "41554f0a-f1e2-498e-a67f-b23e375bf116",
-          "sourceRunId": "1f32edcf-7513-48f2-830e-8d5b3c817636",
+          "exchangeId": "0be371ce-7fb7-46ce-8ed0-d6e8b50294e0",
+          "sourceRunId": "2e1e2ef1-5a0f-4e53-bf67-5851e98858ec",
           "observedOutcome": "VALID",
           "detected": false
         },
@@ -2538,16 +2489,16 @@
           ],
           "comparable": false,
           "agrees": true,
-          "exchangeId": "a1c512d7-9b07-47b1-ae8c-ed650f60e71d"
+          "exchangeId": "3ee6b93b-276a-4542-b029-e1d4ed0022c0"
         },
         "prediction": {
           "status": "supported",
           "reasons": []
         },
         "sequence": "sequenceDiagram\n  participant P as Playground<br/>(BFF)\n  participant I as Inji Certify<br/>(behind the Protocol Tap)\n  participant W as Mock wallet<br/>(wallet)\n  participant L as Mock wallet OpenID4VP code<br/>(inside the wallet, not observable)\n  participant V as Inji Verify<br/>(behind the Protocol Tap)\n  P->>I: Credential offer · 200\n  P-)W: Credential offer (QR / link)\n  W->>I: Credential offer · 200\n  W->>I: Issuer metadata · 200\n  W->>I: Authorization server metadata · 200\n  W->>I: Token exchange · 200\n  W->>I: Credential request · 200\n  P->>V: Create VP request · 201\n  P-)W: Authorization request (QR / link)\n  W->>V: Request object · 200\n  W->>V: DID resolution · 200\n  W--)L: Request to library (inferred)\n  Note over L: T-NONCE-REPLAY: Resubmitted a vp_token captured in an earlier run to this new request\n  L--)W: vp_token built and signed (inferred)\n  W->>V: TAMPERED · Presentation response · 200\n  P->>V: Status poll · 200\n  P->>V: Verification result · 200\n  Note over P: Second opinion from the other verifier · 200 (outside the protocol)",
-        "inspectorUrl": "http://localhost:8100/runs/ad7e3d5b-3b74-4e1f-ae2c-1e36374875c9?view=inspector"
+        "inspectorUrl": "http://localhost:8100/runs/f1fafe86-a003-458e-abb1-a6c13df61ed6?view=inspector"
       },
-      "durationMs": 1011
+      "durationMs": 1008
     },
     {
       "key": "inji-certify → mock-wallet → inji-verify · ldp_vc · T-NONCE-REPLAY · expect INVALID",
@@ -2567,153 +2518,9 @@
         "verifierId": "inji-verify",
         "format": "ldp_vc"
       },
-      "status": "pass",
-      "runId": "04782dad-91c1-467b-8922-96b201d6979c",
-      "report": {
-        "runId": "04782dad-91c1-467b-8922-96b201d6979c",
-        "createdAt": "2026-12-09T04:58:10.490Z",
-        "finishedAt": "2026-12-09T04:58:10.777Z",
-        "durationMs": 287,
-        "mode": "full",
-        "issuer": {
-          "role": "issuer",
-          "id": "inji-certify",
-          "displayName": "Inji Certify",
-          "version": "0.14.0"
-        },
-        "wallet": {
-          "role": "wallet",
-          "id": "mock-wallet",
-          "displayName": "Mock wallet",
-          "version": "0.1.0"
-        },
-        "verifier": {
-          "role": "verifier",
-          "id": "inji-verify",
-          "displayName": "Inji Verify",
-          "version": "0.18.2"
-        },
-        "format": "ldp_vc",
-        "credentialConfigurationId": "FarmerCredential",
-        "proofType": "Ed25519Signature2020",
-        "grantType": "pre-authorized_code",
-        "presentationFlow": "cross-device-qr",
-        "expectedOutcome": "INVALID",
-        "observedOutcome": "REJECTED",
-        "verdict": "PASS_WITH_WARNINGS",
-        "passed": true,
-        "steps": [
-          {
-            "phase": "issuing",
-            "step": "offer_prepared",
-            "status": "done",
-            "evidenceKind": "adapter",
-            "durationMs": 19
-          },
-          {
-            "phase": "issuing",
-            "step": "offer_delivered",
-            "status": "done",
-            "evidenceKind": "tap",
-            "durationMs": 5
-          },
-          {
-            "phase": "issuing",
-            "step": "oid4vci.token",
-            "status": "done",
-            "evidenceKind": "tap",
-            "durationMs": 26
-          },
-          {
-            "phase": "issuing",
-            "step": "oid4vci.credential",
-            "status": "done",
-            "evidenceKind": "tap",
-            "durationMs": 166
-          },
-          {
-            "phase": "holding",
-            "step": "credential_held",
-            "status": "done",
-            "evidenceKind": "adapter",
-            "durationMs": 2
-          },
-          {
-            "phase": "presenting",
-            "step": "request_created",
-            "status": "done",
-            "evidenceKind": "adapter",
-            "durationMs": 12
-          },
-          {
-            "phase": "presenting",
-            "step": "request_delivered",
-            "status": "done",
-            "evidenceKind": "tap",
-            "durationMs": 9
-          },
-          {
-            "phase": "presenting",
-            "step": "oid4vp.request_object",
-            "status": "done",
-            "evidenceKind": "tap",
-            "durationMs": 0
-          },
-          {
-            "phase": "presenting",
-            "step": "oid4vp.response",
-            "status": "done",
-            "evidenceKind": "tap",
-            "durationMs": 25
-          },
-          {
-            "phase": "verifying",
-            "step": "verify.result",
-            "status": "done",
-            "evidenceKind": "adapter",
-            "durationMs": 14
-          }
-        ],
-        "correlation": "exact",
-        "findings": [
-          {
-            "id": "a9c95b8a-6c39-483f-9803-c4acf2e71dfb",
-            "checkId": "TAMPER-002",
-            "stage": "presentation",
-            "severity": "INFO",
-            "message": "The verifier refused the tampered submission at direct_post with HTTP 400",
-            "specRef": "OpenID4VP — response mode direct_post",
-            "exchangeId": "43339bb8-9a17-4e67-ac23-231f919d216b"
-          },
-          {
-            "id": "b8e8950c-0b08-48b9-a1ea-bd785826dd17",
-            "checkId": "TAMPER-001",
-            "stage": "verification",
-            "severity": "WARN",
-            "message": "Inji Verify rejected the T-NONCE-REPLAY presentation as REJECTED, not the expected INVALID",
-            "specRef": "Playground tamper catalogue (plan §13)",
-            "exchangeId": "43339bb8-9a17-4e67-ac23-231f919d216b"
-          }
-        ],
-        "tamper": {
-          "id": "T-NONCE-REPLAY",
-          "label": "Replayed presentation",
-          "mechanism": "wallet-hook",
-          "expectedOutcome": "INVALID",
-          "summary": "Resubmitted a vp_token captured in an earlier run to this new request",
-          "exchangeId": "43339bb8-9a17-4e67-ac23-231f919d216b",
-          "sourceRunId": "ded7081c-ebe4-416f-b62d-691beb5a6382",
-          "observedOutcome": "REJECTED",
-          "detected": true
-        },
-        "prediction": {
-          "status": "supported",
-          "reasons": []
-        },
-        "sequence": "sequenceDiagram\n  participant P as Playground<br/>(BFF)\n  participant I as Inji Certify<br/>(behind the Protocol Tap)\n  participant W as Mock wallet<br/>(wallet)\n  participant L as Mock wallet OpenID4VP code<br/>(inside the wallet, not observable)\n  participant V as Inji Verify<br/>(behind the Protocol Tap)\n  P->>I: Credential offer · 200\n  P-)W: Credential offer (QR / link)\n  W->>I: Credential offer · 200\n  W->>I: Issuer metadata · 200\n  W->>I: Authorization server metadata · 200\n  W->>I: Token exchange · 200\n  W->>I: Credential request · 200\n  P->>V: Create VP request · 201\n  P-)W: Authorization request (QR / link)\n  W->>V: Request object · 200\n  W->>V: DID resolution · 200\n  W--)L: Request to library (inferred)\n  Note over L: T-NONCE-REPLAY: Resubmitted a vp_token captured in an earlier run to this new request\n  L--)W: vp_token built and signed (inferred)\n  W-xV: TAMPERED · Presentation response · 400\n  P-xV: Verification result · 404",
-        "inspectorUrl": "http://localhost:8100/runs/04782dad-91c1-467b-8922-96b201d6979c?view=inspector"
-      },
-      "durationMs": 1007
+      "status": "error",
+      "reason": "POST /api/runs?trigger=nightly: 400 No earlier untampered JSON-LD VC run passed this verifier, so there is no vp_token to replay. Run a normal full run first.",
+      "durationMs": 1
     },
     {
       "key": "inji-certify → mock-wallet → mock-verifier · vc+sd-jwt · T-SIG-FLIP · expect INVALID",
@@ -2734,12 +2541,12 @@
         "format": "vc+sd-jwt"
       },
       "status": "pass",
-      "runId": "3949d233-c2c6-40a6-83a2-0f6050ec1bce",
+      "runId": "50fb34c9-3f41-40a2-ad88-408a34f7cd18",
       "report": {
-        "runId": "3949d233-c2c6-40a6-83a2-0f6050ec1bce",
-        "createdAt": "2026-12-09T04:58:11.497Z",
-        "finishedAt": "2026-12-09T04:58:11.616Z",
-        "durationMs": 119,
+        "runId": "50fb34c9-3f41-40a2-ad88-408a34f7cd18",
+        "createdAt": "2026-12-10T09:00:34.031Z",
+        "finishedAt": "2026-12-10T09:00:34.159Z",
+        "durationMs": 128,
         "mode": "full",
         "issuer": {
           "role": "issuer",
@@ -2774,181 +2581,7 @@
             "step": "offer_prepared",
             "status": "done",
             "evidenceKind": "adapter",
-            "durationMs": 16
-          },
-          {
-            "phase": "issuing",
-            "step": "offer_delivered",
-            "status": "done",
-            "evidenceKind": "tap",
-            "durationMs": 6
-          },
-          {
-            "phase": "issuing",
-            "step": "oid4vci.token",
-            "status": "done",
-            "evidenceKind": "tap",
-            "durationMs": 26
-          },
-          {
-            "phase": "issuing",
-            "step": "oid4vci.credential",
-            "status": "done",
-            "evidenceKind": "tap",
-            "durationMs": 37
-          },
-          {
-            "phase": "holding",
-            "step": "credential_held",
-            "status": "done",
-            "evidenceKind": "adapter",
-            "durationMs": 1
-          },
-          {
-            "phase": "presenting",
-            "step": "request_created",
-            "status": "done",
-            "evidenceKind": "adapter",
-            "durationMs": 3
-          },
-          {
-            "phase": "presenting",
-            "step": "request_delivered",
-            "status": "done",
-            "evidenceKind": "tap",
-            "durationMs": 6
-          },
-          {
-            "phase": "presenting",
-            "step": "oid4vp.request_object",
-            "status": "done",
-            "evidenceKind": "tap",
-            "durationMs": 0
-          },
-          {
-            "phase": "presenting",
-            "step": "oid4vp.response",
-            "status": "done",
-            "evidenceKind": "tap",
-            "durationMs": 8
-          },
-          {
-            "phase": "verifying",
-            "step": "verify.result",
-            "status": "done",
-            "evidenceKind": "adapter",
-            "durationMs": 9
-          }
-        ],
-        "correlation": "exact",
-        "findings": [
-          {
-            "id": "8821dbbb-c7ec-4c8d-a09b-36c0064a4564",
-            "checkId": "VER-002",
-            "stage": "verification",
-            "severity": "INFO",
-            "message": "Second opinion agrees: Mock verifier and Inji Verify both say Invalid",
-            "specRef": "Playground differential verification (plan §12)",
-            "exchangeId": "2d73df85-eb1d-4965-8132-86411dcb9904"
-          },
-          {
-            "id": "45713960-9b32-40db-8e81-770b8c6d0463",
-            "checkId": "TAMPER-001",
-            "stage": "verification",
-            "severity": "PASS",
-            "message": "Mock verifier rejected the T-SIG-FLIP presentation as expected",
-            "specRef": "Playground tamper catalogue (plan §13)",
-            "exchangeId": "a5bf73f9-4c0e-429d-9eb6-31cd1caae459"
-          }
-        ],
-        "tamper": {
-          "id": "T-SIG-FLIP",
-          "label": "Broken signature",
-          "mechanism": "wallet-hook",
-          "expectedOutcome": "INVALID",
-          "summary": "Changed one character of the issuer's signature",
-          "exchangeId": "a5bf73f9-4c0e-429d-9eb6-31cd1caae459",
-          "observedOutcome": "INVALID",
-          "detected": true
-        },
-        "secondOpinion": {
-          "verifierId": "inji-verify",
-          "displayName": "Inji Verify",
-          "outcome": "INVALID",
-          "reason": "verificationStatus INVALID",
-          "comparable": true,
-          "agrees": true,
-          "exchangeId": "2d73df85-eb1d-4965-8132-86411dcb9904"
-        },
-        "prediction": {
-          "status": "supported",
-          "reasons": []
-        },
-        "sequence": "sequenceDiagram\n  participant P as Playground<br/>(BFF)\n  participant I as Inji Certify<br/>(behind the Protocol Tap)\n  participant W as Mock wallet<br/>(wallet)\n  participant L as Mock wallet OpenID4VP code<br/>(inside the wallet, not observable)\n  participant V as Mock verifier<br/>(behind the Protocol Tap)\n  P->>I: Credential offer · 200\n  P-)W: Credential offer (QR / link)\n  W->>I: Credential offer · 200\n  W->>I: Issuer metadata · 200\n  W->>I: Authorization server metadata · 200\n  W->>I: Token exchange · 200\n  W->>I: Credential request · 200\n  P->>V: Create VP request · 201\n  P-)W: Authorization request (QR / link)\n  W->>V: Request object · 200\n  W->>V: DID resolution · 200\n  W--)L: Request to library (inferred)\n  Note over L: T-SIG-FLIP: Changed one character of the issuer's signature\n  L--)W: vp_token built and signed (inferred)\n  W->>V: TAMPERED · Presentation response · 200\n  P->>V: Status poll · 200\n  P->>V: Verification result · 200\n  Note over P: Second opinion from the other verifier · 200 (outside the protocol)",
-        "inspectorUrl": "http://localhost:8100/runs/3949d233-c2c6-40a6-83a2-0f6050ec1bce?view=inspector"
-      },
-      "durationMs": 1008
-    },
-    {
-      "key": "inji-certify → mock-wallet → mock-verifier · vc+sd-jwt · T-CLAIM-EDIT · expect INVALID",
-      "config": {
-        "mode": "full",
-        "grantType": "pre-authorized_code",
-        "presentationFlow": "cross-device-qr",
-        "expectedOutcome": "INVALID",
-        "labels": {
-          "suite": "nightly"
-        },
-        "tamper": {
-          "id": "T-CLAIM-EDIT"
-        },
-        "issuerId": "inji-certify",
-        "walletId": "mock-wallet",
-        "verifierId": "mock-verifier",
-        "format": "vc+sd-jwt"
-      },
-      "status": "pass",
-      "runId": "5b644431-1fa3-4cf8-ba5b-dd9039370ea2",
-      "report": {
-        "runId": "5b644431-1fa3-4cf8-ba5b-dd9039370ea2",
-        "createdAt": "2026-12-09T04:58:12.505Z",
-        "finishedAt": "2026-12-09T04:58:12.634Z",
-        "durationMs": 129,
-        "mode": "full",
-        "issuer": {
-          "role": "issuer",
-          "id": "inji-certify",
-          "displayName": "Inji Certify",
-          "version": "0.14.0"
-        },
-        "wallet": {
-          "role": "wallet",
-          "id": "mock-wallet",
-          "displayName": "Mock wallet",
-          "version": "0.1.0"
-        },
-        "verifier": {
-          "role": "verifier",
-          "id": "mock-verifier",
-          "displayName": "Mock verifier",
-          "version": "0.1.0"
-        },
-        "format": "vc+sd-jwt",
-        "credentialConfigurationId": "FarmerCredentialSdJwt",
-        "proofType": "ES256",
-        "grantType": "pre-authorized_code",
-        "presentationFlow": "cross-device-qr",
-        "expectedOutcome": "INVALID",
-        "observedOutcome": "INVALID",
-        "verdict": "PASS",
-        "passed": true,
-        "steps": [
-          {
-            "phase": "issuing",
-            "step": "offer_prepared",
-            "status": "done",
-            "evidenceKind": "adapter",
-            "durationMs": 16
+            "durationMs": 17
           },
           {
             "phase": "issuing",
@@ -2962,359 +2595,7 @@
             "step": "oid4vci.token",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 30
-          },
-          {
-            "phase": "issuing",
-            "step": "oid4vci.credential",
-            "status": "done",
-            "evidenceKind": "tap",
-            "durationMs": 45
-          },
-          {
-            "phase": "holding",
-            "step": "credential_held",
-            "status": "done",
-            "evidenceKind": "adapter",
-            "durationMs": 3
-          },
-          {
-            "phase": "presenting",
-            "step": "request_created",
-            "status": "done",
-            "evidenceKind": "adapter",
-            "durationMs": 3
-          },
-          {
-            "phase": "presenting",
-            "step": "request_delivered",
-            "status": "done",
-            "evidenceKind": "tap",
-            "durationMs": 3
-          },
-          {
-            "phase": "presenting",
-            "step": "oid4vp.request_object",
-            "status": "done",
-            "evidenceKind": "tap",
-            "durationMs": 0
-          },
-          {
-            "phase": "presenting",
-            "step": "oid4vp.response",
-            "status": "done",
-            "evidenceKind": "tap",
-            "durationMs": 8
-          },
-          {
-            "phase": "verifying",
-            "step": "verify.result",
-            "status": "done",
-            "evidenceKind": "adapter",
-            "durationMs": 8
-          }
-        ],
-        "correlation": "exact",
-        "findings": [
-          {
-            "id": "fcf2ddf3-7c55-4fc0-a29f-a16cc578823f",
-            "checkId": "VER-002",
-            "stage": "verification",
-            "severity": "INFO",
-            "message": "Second opinion agrees: Mock verifier and Inji Verify both say Invalid",
-            "specRef": "Playground differential verification (plan §12)",
-            "exchangeId": "11c25d32-3222-4732-9c35-eda80e9391f4"
-          },
-          {
-            "id": "233b6479-736f-4509-aa14-8eb796b85b21",
-            "checkId": "TAMPER-001",
-            "stage": "verification",
-            "severity": "PASS",
-            "message": "Mock verifier rejected the T-CLAIM-EDIT presentation as expected",
-            "specRef": "Playground tamper catalogue (plan §13)",
-            "exchangeId": "1a8799cd-740f-4b9e-80a4-ec61a49928be"
-          }
-        ],
-        "tamper": {
-          "id": "T-CLAIM-EDIT",
-          "label": "Edited claim",
-          "mechanism": "wallet-hook",
-          "expectedOutcome": "INVALID",
-          "summary": "Changed one claim value after issuance",
-          "exchangeId": "1a8799cd-740f-4b9e-80a4-ec61a49928be",
-          "observedOutcome": "INVALID",
-          "detected": true
-        },
-        "secondOpinion": {
-          "verifierId": "inji-verify",
-          "displayName": "Inji Verify",
-          "outcome": "INVALID",
-          "reason": "verificationStatus INVALID",
-          "comparable": true,
-          "agrees": true,
-          "exchangeId": "11c25d32-3222-4732-9c35-eda80e9391f4"
-        },
-        "prediction": {
-          "status": "supported",
-          "reasons": []
-        },
-        "sequence": "sequenceDiagram\n  participant P as Playground<br/>(BFF)\n  participant I as Inji Certify<br/>(behind the Protocol Tap)\n  participant W as Mock wallet<br/>(wallet)\n  participant L as Mock wallet OpenID4VP code<br/>(inside the wallet, not observable)\n  participant V as Mock verifier<br/>(behind the Protocol Tap)\n  P->>I: Credential offer · 200\n  P-)W: Credential offer (QR / link)\n  W->>I: Credential offer · 200\n  W->>I: Issuer metadata · 200\n  W->>I: Authorization server metadata · 200\n  W->>I: Token exchange · 200\n  W->>I: Credential request · 200\n  P->>V: Create VP request · 201\n  P-)W: Authorization request (QR / link)\n  W->>V: Request object · 200\n  W->>V: DID resolution · 200\n  W--)L: Request to library (inferred)\n  Note over L: T-CLAIM-EDIT: Changed one claim value after issuance\n  L--)W: vp_token built and signed (inferred)\n  W->>V: TAMPERED · Presentation response · 200\n  P->>V: Status poll · 200\n  P->>V: Verification result · 200\n  Note over P: Second opinion from the other verifier · 200 (outside the protocol)",
-        "inspectorUrl": "http://localhost:8100/runs/5b644431-1fa3-4cf8-ba5b-dd9039370ea2?view=inspector"
-      },
-      "durationMs": 1008
-    },
-    {
-      "key": "inji-certify → mock-wallet → mock-verifier · vc+sd-jwt · T-WRONG-TYPE · expect INVALID",
-      "config": {
-        "mode": "full",
-        "grantType": "pre-authorized_code",
-        "presentationFlow": "cross-device-qr",
-        "expectedOutcome": "INVALID",
-        "labels": {
-          "suite": "nightly"
-        },
-        "tamper": {
-          "id": "T-WRONG-TYPE"
-        },
-        "issuerId": "inji-certify",
-        "walletId": "mock-wallet",
-        "verifierId": "mock-verifier",
-        "format": "vc+sd-jwt"
-      },
-      "status": "pass",
-      "runId": "bf7deab9-9f3d-49a7-bb87-495d6b714ebf",
-      "report": {
-        "runId": "bf7deab9-9f3d-49a7-bb87-495d6b714ebf",
-        "createdAt": "2026-12-09T04:58:13.513Z",
-        "finishedAt": "2026-12-09T04:58:13.641Z",
-        "durationMs": 128,
-        "mode": "full",
-        "issuer": {
-          "role": "issuer",
-          "id": "inji-certify",
-          "displayName": "Inji Certify",
-          "version": "0.14.0"
-        },
-        "wallet": {
-          "role": "wallet",
-          "id": "mock-wallet",
-          "displayName": "Mock wallet",
-          "version": "0.1.0"
-        },
-        "verifier": {
-          "role": "verifier",
-          "id": "mock-verifier",
-          "displayName": "Mock verifier",
-          "version": "0.1.0"
-        },
-        "format": "vc+sd-jwt",
-        "credentialConfigurationId": "FarmerCredentialSdJwt",
-        "proofType": "ES256",
-        "grantType": "pre-authorized_code",
-        "presentationFlow": "cross-device-qr",
-        "expectedOutcome": "INVALID",
-        "observedOutcome": "INVALID",
-        "verdict": "PASS",
-        "passed": true,
-        "steps": [
-          {
-            "phase": "issuing",
-            "step": "offer_prepared",
-            "status": "done",
-            "evidenceKind": "adapter",
-            "durationMs": 15
-          },
-          {
-            "phase": "issuing",
-            "step": "offer_delivered",
-            "status": "done",
-            "evidenceKind": "tap",
-            "durationMs": 6
-          },
-          {
-            "phase": "issuing",
-            "step": "oid4vci.token",
-            "status": "done",
-            "evidenceKind": "tap",
-            "durationMs": 29
-          },
-          {
-            "phase": "issuing",
-            "step": "oid4vci.credential",
-            "status": "done",
-            "evidenceKind": "tap",
-            "durationMs": 41
-          },
-          {
-            "phase": "holding",
-            "step": "credential_held",
-            "status": "done",
-            "evidenceKind": "adapter",
-            "durationMs": 4
-          },
-          {
-            "phase": "presenting",
-            "step": "request_created",
-            "status": "done",
-            "evidenceKind": "adapter",
-            "durationMs": 3
-          },
-          {
-            "phase": "presenting",
-            "step": "request_delivered",
-            "status": "done",
-            "evidenceKind": "tap",
-            "durationMs": 3
-          },
-          {
-            "phase": "presenting",
-            "step": "oid4vp.request_object",
-            "status": "done",
-            "evidenceKind": "tap",
-            "durationMs": 0
-          },
-          {
-            "phase": "presenting",
-            "step": "oid4vp.response",
-            "status": "done",
-            "evidenceKind": "tap",
-            "durationMs": 8
-          },
-          {
-            "phase": "verifying",
-            "step": "verify.result",
-            "status": "done",
-            "evidenceKind": "adapter",
-            "durationMs": 12
-          }
-        ],
-        "correlation": "exact",
-        "findings": [
-          {
-            "id": "b231ff69-233b-48ef-ab4d-8e658ac21cb7",
-            "checkId": "VER-002",
-            "stage": "verification",
-            "severity": "INFO",
-            "message": "Second opinion on the presented credential alone: Inji Verify says Valid. Not compared with Mock verifier's Invalid: this run is judged on presentation checks (requested type, holder binding, nonce) that a credential-only check does not make",
-            "specRef": "Playground differential verification (plan §12)",
-            "exchangeId": "6ae677b9-1ade-4d5a-814f-4e68bc8005fb"
-          },
-          {
-            "id": "b9d2f43e-34a3-4866-bab8-2e9a169c2b9f",
-            "checkId": "TAMPER-001",
-            "stage": "verification",
-            "severity": "PASS",
-            "message": "Mock verifier rejected the T-WRONG-TYPE presentation as expected",
-            "specRef": "Playground tamper catalogue (plan §13)",
-            "exchangeId": "07e0773b-8401-45bc-92c2-f0f683fc3554"
-          }
-        ],
-        "tamper": {
-          "id": "T-WRONG-TYPE",
-          "label": "Wrong credential type",
-          "mechanism": "wallet-hook",
-          "expectedOutcome": "INVALID",
-          "summary": "Presented a credential that does not satisfy the request",
-          "exchangeId": "07e0773b-8401-45bc-92c2-f0f683fc3554",
-          "observedOutcome": "INVALID",
-          "detected": true
-        },
-        "secondOpinion": {
-          "verifierId": "inji-verify",
-          "displayName": "Inji Verify",
-          "outcome": "VALID",
-          "comparable": false,
-          "agrees": false,
-          "exchangeId": "6ae677b9-1ade-4d5a-814f-4e68bc8005fb"
-        },
-        "prediction": {
-          "status": "supported",
-          "reasons": [
-            {
-              "severity": "info",
-              "message": "A verifier may refuse a wrong-type presentation as Invalid or Rejected; answering Valid would be a finding"
-            }
-          ]
-        },
-        "sequence": "sequenceDiagram\n  participant P as Playground<br/>(BFF)\n  participant I as Inji Certify<br/>(behind the Protocol Tap)\n  participant W as Mock wallet<br/>(wallet)\n  participant L as Mock wallet OpenID4VP code<br/>(inside the wallet, not observable)\n  participant V as Mock verifier<br/>(behind the Protocol Tap)\n  P->>I: Credential offer · 200\n  P-)W: Credential offer (QR / link)\n  W->>I: Credential offer · 200\n  W->>I: Issuer metadata · 200\n  W->>I: Authorization server metadata · 200\n  W->>I: Token exchange · 200\n  W->>I: Credential request · 200\n  P->>V: Create VP request · 201\n  P-)W: Authorization request (QR / link)\n  W->>V: Request object · 200\n  W->>V: DID resolution · 200\n  W--)L: Request to library (inferred)\n  Note over L: T-WRONG-TYPE: Presented a credential that does not satisfy the request\n  L--)W: vp_token built and signed (inferred)\n  W->>V: TAMPERED · Presentation response · 200\n  P->>V: Status poll · 200\n  P->>V: Verification result · 200\n  Note over P: Second opinion from the other verifier · 200 (outside the protocol)",
-        "inspectorUrl": "http://localhost:8100/runs/bf7deab9-9f3d-49a7-bb87-495d6b714ebf?view=inspector"
-      },
-      "durationMs": 1007
-    },
-    {
-      "key": "inji-certify → mock-wallet → mock-verifier · vc+sd-jwt · T-NONCE-REPLAY · expect INVALID",
-      "config": {
-        "mode": "full",
-        "grantType": "pre-authorized_code",
-        "presentationFlow": "cross-device-qr",
-        "expectedOutcome": "INVALID",
-        "labels": {
-          "suite": "nightly"
-        },
-        "tamper": {
-          "id": "T-NONCE-REPLAY"
-        },
-        "issuerId": "inji-certify",
-        "walletId": "mock-wallet",
-        "verifierId": "mock-verifier",
-        "format": "vc+sd-jwt"
-      },
-      "status": "pass",
-      "runId": "4e1c01d3-8396-4dcf-a2d3-867d350081d2",
-      "report": {
-        "runId": "4e1c01d3-8396-4dcf-a2d3-867d350081d2",
-        "createdAt": "2026-12-09T04:58:14.521Z",
-        "finishedAt": "2026-12-09T04:58:14.649Z",
-        "durationMs": 128,
-        "mode": "full",
-        "issuer": {
-          "role": "issuer",
-          "id": "inji-certify",
-          "displayName": "Inji Certify",
-          "version": "0.14.0"
-        },
-        "wallet": {
-          "role": "wallet",
-          "id": "mock-wallet",
-          "displayName": "Mock wallet",
-          "version": "0.1.0"
-        },
-        "verifier": {
-          "role": "verifier",
-          "id": "mock-verifier",
-          "displayName": "Mock verifier",
-          "version": "0.1.0"
-        },
-        "format": "vc+sd-jwt",
-        "credentialConfigurationId": "FarmerCredentialSdJwt",
-        "proofType": "ES256",
-        "grantType": "pre-authorized_code",
-        "presentationFlow": "cross-device-qr",
-        "expectedOutcome": "INVALID",
-        "observedOutcome": "INVALID",
-        "verdict": "PASS",
-        "passed": true,
-        "steps": [
-          {
-            "phase": "issuing",
-            "step": "offer_prepared",
-            "status": "done",
-            "evidenceKind": "adapter",
-            "durationMs": 16
-          },
-          {
-            "phase": "issuing",
-            "step": "offer_delivered",
-            "status": "done",
-            "evidenceKind": "tap",
-            "durationMs": 8
-          },
-          {
-            "phase": "issuing",
-            "step": "oid4vci.token",
-            "status": "done",
-            "evidenceKind": "tap",
-            "durationMs": 29
+            "durationMs": 27
           },
           {
             "phase": "issuing",
@@ -3342,7 +2623,181 @@
             "step": "request_delivered",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 4
+            "durationMs": 8
+          },
+          {
+            "phase": "presenting",
+            "step": "oid4vp.request_object",
+            "status": "done",
+            "evidenceKind": "tap",
+            "durationMs": 0
+          },
+          {
+            "phase": "presenting",
+            "step": "oid4vp.response",
+            "status": "done",
+            "evidenceKind": "tap",
+            "durationMs": 9
+          },
+          {
+            "phase": "verifying",
+            "step": "verify.result",
+            "status": "done",
+            "evidenceKind": "adapter",
+            "durationMs": 11
+          }
+        ],
+        "correlation": "exact",
+        "findings": [
+          {
+            "id": "066fe3c9-1940-4691-923b-2442a4475c4b",
+            "checkId": "VER-002",
+            "stage": "verification",
+            "severity": "INFO",
+            "message": "Second opinion agrees: Mock verifier and Inji Verify both say Invalid",
+            "specRef": "Playground differential verification (plan §12)",
+            "exchangeId": "896581cf-81b1-4e34-a547-7887aa59247c"
+          },
+          {
+            "id": "c2f13140-86a5-4827-8a1e-1d3b92fae91c",
+            "checkId": "TAMPER-001",
+            "stage": "verification",
+            "severity": "PASS",
+            "message": "Mock verifier rejected the T-SIG-FLIP presentation as expected",
+            "specRef": "Playground tamper catalogue (plan §13)",
+            "exchangeId": "f9a652e1-ead9-42c9-929b-dd35ec827169"
+          }
+        ],
+        "tamper": {
+          "id": "T-SIG-FLIP",
+          "label": "Broken signature",
+          "mechanism": "wallet-hook",
+          "expectedOutcome": "INVALID",
+          "summary": "Changed one character of the issuer's signature",
+          "exchangeId": "f9a652e1-ead9-42c9-929b-dd35ec827169",
+          "observedOutcome": "INVALID",
+          "detected": true
+        },
+        "secondOpinion": {
+          "verifierId": "inji-verify",
+          "displayName": "Inji Verify",
+          "outcome": "INVALID",
+          "reason": "verificationStatus INVALID",
+          "comparable": true,
+          "agrees": true,
+          "exchangeId": "896581cf-81b1-4e34-a547-7887aa59247c"
+        },
+        "prediction": {
+          "status": "supported",
+          "reasons": []
+        },
+        "sequence": "sequenceDiagram\n  participant P as Playground<br/>(BFF)\n  participant I as Inji Certify<br/>(behind the Protocol Tap)\n  participant W as Mock wallet<br/>(wallet)\n  participant L as Mock wallet OpenID4VP code<br/>(inside the wallet, not observable)\n  participant V as Mock verifier<br/>(behind the Protocol Tap)\n  P->>I: Credential offer · 200\n  P-)W: Credential offer (QR / link)\n  W->>I: Credential offer · 200\n  W->>I: Issuer metadata · 200\n  W->>I: Authorization server metadata · 200\n  W->>I: Token exchange · 200\n  W->>I: Credential request · 200\n  P->>V: Create VP request · 201\n  P-)W: Authorization request (QR / link)\n  W->>V: Request object · 200\n  W->>V: DID resolution · 200\n  W--)L: Request to library (inferred)\n  Note over L: T-SIG-FLIP: Changed one character of the issuer's signature\n  L--)W: vp_token built and signed (inferred)\n  W->>V: TAMPERED · Presentation response · 200\n  P->>V: Status poll · 200\n  P->>V: Verification result · 200\n  Note over P: Second opinion from the other verifier · 200 (outside the protocol)",
+        "inspectorUrl": "http://localhost:8100/runs/50fb34c9-3f41-40a2-ad88-408a34f7cd18?view=inspector"
+      },
+      "durationMs": 1009
+    },
+    {
+      "key": "inji-certify → mock-wallet → mock-verifier · vc+sd-jwt · T-CLAIM-EDIT · expect INVALID",
+      "config": {
+        "mode": "full",
+        "grantType": "pre-authorized_code",
+        "presentationFlow": "cross-device-qr",
+        "expectedOutcome": "INVALID",
+        "labels": {
+          "suite": "nightly"
+        },
+        "tamper": {
+          "id": "T-CLAIM-EDIT"
+        },
+        "issuerId": "inji-certify",
+        "walletId": "mock-wallet",
+        "verifierId": "mock-verifier",
+        "format": "vc+sd-jwt"
+      },
+      "status": "pass",
+      "runId": "d817d55b-b0a8-4a54-bea2-c0288b21afb1",
+      "report": {
+        "runId": "d817d55b-b0a8-4a54-bea2-c0288b21afb1",
+        "createdAt": "2026-12-10T09:00:35.041Z",
+        "finishedAt": "2026-12-10T09:00:35.174Z",
+        "durationMs": 133,
+        "mode": "full",
+        "issuer": {
+          "role": "issuer",
+          "id": "inji-certify",
+          "displayName": "Inji Certify",
+          "version": "0.14.0"
+        },
+        "wallet": {
+          "role": "wallet",
+          "id": "mock-wallet",
+          "displayName": "Mock wallet",
+          "version": "0.1.0"
+        },
+        "verifier": {
+          "role": "verifier",
+          "id": "mock-verifier",
+          "displayName": "Mock verifier",
+          "version": "0.1.0"
+        },
+        "format": "vc+sd-jwt",
+        "credentialConfigurationId": "FarmerCredentialSdJwt",
+        "proofType": "ES256",
+        "grantType": "pre-authorized_code",
+        "presentationFlow": "cross-device-qr",
+        "expectedOutcome": "INVALID",
+        "observedOutcome": "INVALID",
+        "verdict": "PASS",
+        "passed": true,
+        "steps": [
+          {
+            "phase": "issuing",
+            "step": "offer_prepared",
+            "status": "done",
+            "evidenceKind": "adapter",
+            "durationMs": 19
+          },
+          {
+            "phase": "issuing",
+            "step": "offer_delivered",
+            "status": "done",
+            "evidenceKind": "tap",
+            "durationMs": 6
+          },
+          {
+            "phase": "issuing",
+            "step": "oid4vci.token",
+            "status": "done",
+            "evidenceKind": "tap",
+            "durationMs": 28
+          },
+          {
+            "phase": "issuing",
+            "step": "oid4vci.credential",
+            "status": "done",
+            "evidenceKind": "tap",
+            "durationMs": 42
+          },
+          {
+            "phase": "holding",
+            "step": "credential_held",
+            "status": "done",
+            "evidenceKind": "adapter",
+            "durationMs": 1
+          },
+          {
+            "phase": "presenting",
+            "step": "request_created",
+            "status": "done",
+            "evidenceKind": "adapter",
+            "durationMs": 2
+          },
+          {
+            "phase": "presenting",
+            "step": "request_delivered",
+            "status": "done",
+            "evidenceKind": "tap",
+            "durationMs": 3
           },
           {
             "phase": "presenting",
@@ -3363,38 +2818,211 @@
             "step": "verify.result",
             "status": "done",
             "evidenceKind": "adapter",
-            "durationMs": 13
+            "durationMs": 16
           }
         ],
         "correlation": "exact",
         "findings": [
           {
-            "id": "79b3a847-90b2-46fd-9e80-e831b7283260",
+            "id": "8bd801db-9124-4808-a80f-0d373c4ad3ac",
+            "checkId": "VER-002",
+            "stage": "verification",
+            "severity": "INFO",
+            "message": "Second opinion agrees: Mock verifier and Inji Verify both say Invalid",
+            "specRef": "Playground differential verification (plan §12)",
+            "exchangeId": "a1b2f682-0e56-4db6-a969-9184b3575265"
+          },
+          {
+            "id": "95e900e3-136b-42dc-a3c5-92994875f0cf",
+            "checkId": "TAMPER-001",
+            "stage": "verification",
+            "severity": "PASS",
+            "message": "Mock verifier rejected the T-CLAIM-EDIT presentation as expected",
+            "specRef": "Playground tamper catalogue (plan §13)",
+            "exchangeId": "29d062c7-7875-4189-8cf3-2c053f62d444"
+          }
+        ],
+        "tamper": {
+          "id": "T-CLAIM-EDIT",
+          "label": "Edited claim",
+          "mechanism": "wallet-hook",
+          "expectedOutcome": "INVALID",
+          "summary": "Changed one claim value after issuance",
+          "exchangeId": "29d062c7-7875-4189-8cf3-2c053f62d444",
+          "observedOutcome": "INVALID",
+          "detected": true
+        },
+        "secondOpinion": {
+          "verifierId": "inji-verify",
+          "displayName": "Inji Verify",
+          "outcome": "INVALID",
+          "reason": "verificationStatus INVALID",
+          "comparable": true,
+          "agrees": true,
+          "exchangeId": "a1b2f682-0e56-4db6-a969-9184b3575265"
+        },
+        "prediction": {
+          "status": "supported",
+          "reasons": []
+        },
+        "sequence": "sequenceDiagram\n  participant P as Playground<br/>(BFF)\n  participant I as Inji Certify<br/>(behind the Protocol Tap)\n  participant W as Mock wallet<br/>(wallet)\n  participant L as Mock wallet OpenID4VP code<br/>(inside the wallet, not observable)\n  participant V as Mock verifier<br/>(behind the Protocol Tap)\n  P->>I: Credential offer · 200\n  P-)W: Credential offer (QR / link)\n  W->>I: Credential offer · 200\n  W->>I: Issuer metadata · 200\n  W->>I: Authorization server metadata · 200\n  W->>I: Token exchange · 200\n  W->>I: Credential request · 200\n  P->>V: Create VP request · 201\n  P-)W: Authorization request (QR / link)\n  W->>V: Request object · 200\n  W->>V: DID resolution · 200\n  W--)L: Request to library (inferred)\n  Note over L: T-CLAIM-EDIT: Changed one claim value after issuance\n  L--)W: vp_token built and signed (inferred)\n  W->>V: TAMPERED · Presentation response · 200\n  P->>V: Status poll · 200\n  P->>V: Verification result · 200\n  Note over P: Second opinion from the other verifier · 200 (outside the protocol)",
+        "inspectorUrl": "http://localhost:8100/runs/d817d55b-b0a8-4a54-bea2-c0288b21afb1?view=inspector"
+      },
+      "durationMs": 1010
+    },
+    {
+      "key": "inji-certify → mock-wallet → mock-verifier · vc+sd-jwt · T-WRONG-TYPE · expect INVALID",
+      "config": {
+        "mode": "full",
+        "grantType": "pre-authorized_code",
+        "presentationFlow": "cross-device-qr",
+        "expectedOutcome": "INVALID",
+        "labels": {
+          "suite": "nightly"
+        },
+        "tamper": {
+          "id": "T-WRONG-TYPE"
+        },
+        "issuerId": "inji-certify",
+        "walletId": "mock-wallet",
+        "verifierId": "mock-verifier",
+        "format": "vc+sd-jwt"
+      },
+      "status": "pass",
+      "runId": "9f21a496-a7ba-48c1-9fc5-43fa3df8b723",
+      "report": {
+        "runId": "9f21a496-a7ba-48c1-9fc5-43fa3df8b723",
+        "createdAt": "2026-12-10T09:00:36.051Z",
+        "finishedAt": "2026-12-10T09:00:36.171Z",
+        "durationMs": 120,
+        "mode": "full",
+        "issuer": {
+          "role": "issuer",
+          "id": "inji-certify",
+          "displayName": "Inji Certify",
+          "version": "0.14.0"
+        },
+        "wallet": {
+          "role": "wallet",
+          "id": "mock-wallet",
+          "displayName": "Mock wallet",
+          "version": "0.1.0"
+        },
+        "verifier": {
+          "role": "verifier",
+          "id": "mock-verifier",
+          "displayName": "Mock verifier",
+          "version": "0.1.0"
+        },
+        "format": "vc+sd-jwt",
+        "credentialConfigurationId": "FarmerCredentialSdJwt",
+        "proofType": "ES256",
+        "grantType": "pre-authorized_code",
+        "presentationFlow": "cross-device-qr",
+        "expectedOutcome": "INVALID",
+        "observedOutcome": "INVALID",
+        "verdict": "PASS",
+        "passed": true,
+        "steps": [
+          {
+            "phase": "issuing",
+            "step": "offer_prepared",
+            "status": "done",
+            "evidenceKind": "adapter",
+            "durationMs": 15
+          },
+          {
+            "phase": "issuing",
+            "step": "offer_delivered",
+            "status": "done",
+            "evidenceKind": "tap",
+            "durationMs": 4
+          },
+          {
+            "phase": "issuing",
+            "step": "oid4vci.token",
+            "status": "done",
+            "evidenceKind": "tap",
+            "durationMs": 26
+          },
+          {
+            "phase": "issuing",
+            "step": "oid4vci.credential",
+            "status": "done",
+            "evidenceKind": "tap",
+            "durationMs": 39
+          },
+          {
+            "phase": "holding",
+            "step": "credential_held",
+            "status": "done",
+            "evidenceKind": "adapter",
+            "durationMs": 1
+          },
+          {
+            "phase": "presenting",
+            "step": "request_created",
+            "status": "done",
+            "evidenceKind": "adapter",
+            "durationMs": 4
+          },
+          {
+            "phase": "presenting",
+            "step": "request_delivered",
+            "status": "done",
+            "evidenceKind": "tap",
+            "durationMs": 3
+          },
+          {
+            "phase": "presenting",
+            "step": "oid4vp.request_object",
+            "status": "done",
+            "evidenceKind": "tap",
+            "durationMs": 0
+          },
+          {
+            "phase": "presenting",
+            "step": "oid4vp.response",
+            "status": "done",
+            "evidenceKind": "tap",
+            "durationMs": 9
+          },
+          {
+            "phase": "verifying",
+            "step": "verify.result",
+            "status": "done",
+            "evidenceKind": "adapter",
+            "durationMs": 12
+          }
+        ],
+        "correlation": "exact",
+        "findings": [
+          {
+            "id": "b04356d8-414d-48bc-ac16-16dfc3fda57a",
             "checkId": "VER-002",
             "stage": "verification",
             "severity": "INFO",
             "message": "Second opinion on the presented credential alone: Inji Verify says Valid. Not compared with Mock verifier's Invalid: this run is judged on presentation checks (requested type, holder binding, nonce) that a credential-only check does not make",
             "specRef": "Playground differential verification (plan §12)",
-            "exchangeId": "0ad2cbab-2de5-475e-8a3f-029d1a4c9d65"
+            "exchangeId": "aed6fadb-013d-4ce2-a0ba-d89927a568b2"
           },
           {
-            "id": "5be4e596-05d6-4b75-a162-a64a8da92926",
+            "id": "15de6620-9d66-4b3b-8e3c-3f4ab9c53579",
             "checkId": "TAMPER-001",
             "stage": "verification",
             "severity": "PASS",
-            "message": "Mock verifier rejected the T-NONCE-REPLAY presentation as expected",
+            "message": "Mock verifier rejected the T-WRONG-TYPE presentation as expected",
             "specRef": "Playground tamper catalogue (plan §13)",
-            "exchangeId": "daa77b77-0fce-430a-9020-eb9bdb265325"
+            "exchangeId": "cee04fde-c553-4d45-a32b-da2bd9d42778"
           }
         ],
         "tamper": {
-          "id": "T-NONCE-REPLAY",
-          "label": "Replayed presentation",
+          "id": "T-WRONG-TYPE",
+          "label": "Wrong credential type",
           "mechanism": "wallet-hook",
           "expectedOutcome": "INVALID",
-          "summary": "Resubmitted a vp_token captured in an earlier run to this new request",
-          "exchangeId": "daa77b77-0fce-430a-9020-eb9bdb265325",
-          "sourceRunId": "6b66f06e-1abd-4cb8-8ee3-468dba1a3fdb",
+          "summary": "Presented a credential that does not satisfy the request",
+          "exchangeId": "cee04fde-c553-4d45-a32b-da2bd9d42778",
           "observedOutcome": "INVALID",
           "detected": true
         },
@@ -3404,16 +3032,195 @@
           "outcome": "VALID",
           "comparable": false,
           "agrees": false,
-          "exchangeId": "0ad2cbab-2de5-475e-8a3f-029d1a4c9d65"
+          "exchangeId": "aed6fadb-013d-4ce2-a0ba-d89927a568b2"
+        },
+        "prediction": {
+          "status": "supported",
+          "reasons": [
+            {
+              "severity": "info",
+              "message": "A verifier may refuse a wrong-type presentation as Invalid or Rejected; answering Valid would be a finding"
+            }
+          ]
+        },
+        "sequence": "sequenceDiagram\n  participant P as Playground<br/>(BFF)\n  participant I as Inji Certify<br/>(behind the Protocol Tap)\n  participant W as Mock wallet<br/>(wallet)\n  participant L as Mock wallet OpenID4VP code<br/>(inside the wallet, not observable)\n  participant V as Mock verifier<br/>(behind the Protocol Tap)\n  P->>I: Credential offer · 200\n  P-)W: Credential offer (QR / link)\n  W->>I: Credential offer · 200\n  W->>I: Issuer metadata · 200\n  W->>I: Authorization server metadata · 200\n  W->>I: Token exchange · 200\n  W->>I: Credential request · 200\n  P->>V: Create VP request · 201\n  P-)W: Authorization request (QR / link)\n  W->>V: Request object · 200\n  W->>V: DID resolution · 200\n  W--)L: Request to library (inferred)\n  Note over L: T-WRONG-TYPE: Presented a credential that does not satisfy the request\n  L--)W: vp_token built and signed (inferred)\n  W->>V: TAMPERED · Presentation response · 200\n  P->>V: Status poll · 200\n  P->>V: Verification result · 200\n  Note over P: Second opinion from the other verifier · 200 (outside the protocol)",
+        "inspectorUrl": "http://localhost:8100/runs/9f21a496-a7ba-48c1-9fc5-43fa3df8b723?view=inspector"
+      },
+      "durationMs": 1009
+    },
+    {
+      "key": "inji-certify → mock-wallet → mock-verifier · vc+sd-jwt · T-NONCE-REPLAY · expect INVALID",
+      "config": {
+        "mode": "full",
+        "grantType": "pre-authorized_code",
+        "presentationFlow": "cross-device-qr",
+        "expectedOutcome": "INVALID",
+        "labels": {
+          "suite": "nightly"
+        },
+        "tamper": {
+          "id": "T-NONCE-REPLAY"
+        },
+        "issuerId": "inji-certify",
+        "walletId": "mock-wallet",
+        "verifierId": "mock-verifier",
+        "format": "vc+sd-jwt"
+      },
+      "status": "pass",
+      "runId": "f9de64a5-ecbb-4cbd-a3bc-55c6b30ef0d3",
+      "report": {
+        "runId": "f9de64a5-ecbb-4cbd-a3bc-55c6b30ef0d3",
+        "createdAt": "2026-12-10T09:00:37.060Z",
+        "finishedAt": "2026-12-10T09:00:37.177Z",
+        "durationMs": 117,
+        "mode": "full",
+        "issuer": {
+          "role": "issuer",
+          "id": "inji-certify",
+          "displayName": "Inji Certify",
+          "version": "0.14.0"
+        },
+        "wallet": {
+          "role": "wallet",
+          "id": "mock-wallet",
+          "displayName": "Mock wallet",
+          "version": "0.1.0"
+        },
+        "verifier": {
+          "role": "verifier",
+          "id": "mock-verifier",
+          "displayName": "Mock verifier",
+          "version": "0.1.0"
+        },
+        "format": "vc+sd-jwt",
+        "credentialConfigurationId": "FarmerCredentialSdJwt",
+        "proofType": "ES256",
+        "grantType": "pre-authorized_code",
+        "presentationFlow": "cross-device-qr",
+        "expectedOutcome": "INVALID",
+        "observedOutcome": "INVALID",
+        "verdict": "PASS",
+        "passed": true,
+        "steps": [
+          {
+            "phase": "issuing",
+            "step": "offer_prepared",
+            "status": "done",
+            "evidenceKind": "adapter",
+            "durationMs": 16
+          },
+          {
+            "phase": "issuing",
+            "step": "offer_delivered",
+            "status": "done",
+            "evidenceKind": "tap",
+            "durationMs": 4
+          },
+          {
+            "phase": "issuing",
+            "step": "oid4vci.token",
+            "status": "done",
+            "evidenceKind": "tap",
+            "durationMs": 25
+          },
+          {
+            "phase": "issuing",
+            "step": "oid4vci.credential",
+            "status": "done",
+            "evidenceKind": "tap",
+            "durationMs": 40
+          },
+          {
+            "phase": "holding",
+            "step": "credential_held",
+            "status": "done",
+            "evidenceKind": "adapter",
+            "durationMs": 1
+          },
+          {
+            "phase": "presenting",
+            "step": "request_created",
+            "status": "done",
+            "evidenceKind": "adapter",
+            "durationMs": 3
+          },
+          {
+            "phase": "presenting",
+            "step": "request_delivered",
+            "status": "done",
+            "evidenceKind": "tap",
+            "durationMs": 3
+          },
+          {
+            "phase": "presenting",
+            "step": "oid4vp.request_object",
+            "status": "done",
+            "evidenceKind": "tap",
+            "durationMs": 0
+          },
+          {
+            "phase": "presenting",
+            "step": "oid4vp.response",
+            "status": "done",
+            "evidenceKind": "tap",
+            "durationMs": 7
+          },
+          {
+            "phase": "verifying",
+            "step": "verify.result",
+            "status": "done",
+            "evidenceKind": "adapter",
+            "durationMs": 9
+          }
+        ],
+        "correlation": "exact",
+        "findings": [
+          {
+            "id": "86d1bc83-8cdc-44e8-8020-552143d4c36d",
+            "checkId": "VER-002",
+            "stage": "verification",
+            "severity": "INFO",
+            "message": "Second opinion on the presented credential alone: Inji Verify says Valid. Not compared with Mock verifier's Invalid: this run is judged on presentation checks (requested type, holder binding, nonce) that a credential-only check does not make",
+            "specRef": "Playground differential verification (plan §12)",
+            "exchangeId": "99abedbc-4144-403c-8192-e187636616e3"
+          },
+          {
+            "id": "74879347-13c4-4316-b17b-7188defce77d",
+            "checkId": "TAMPER-001",
+            "stage": "verification",
+            "severity": "PASS",
+            "message": "Mock verifier rejected the T-NONCE-REPLAY presentation as expected",
+            "specRef": "Playground tamper catalogue (plan §13)",
+            "exchangeId": "99efea4b-2ce1-44d4-9474-567d2c87f74e"
+          }
+        ],
+        "tamper": {
+          "id": "T-NONCE-REPLAY",
+          "label": "Replayed presentation",
+          "mechanism": "wallet-hook",
+          "expectedOutcome": "INVALID",
+          "summary": "Resubmitted a vp_token captured in an earlier run to this new request",
+          "exchangeId": "99efea4b-2ce1-44d4-9474-567d2c87f74e",
+          "sourceRunId": "1acb1060-e194-4ccf-8291-ce13c6911573",
+          "observedOutcome": "INVALID",
+          "detected": true
+        },
+        "secondOpinion": {
+          "verifierId": "inji-verify",
+          "displayName": "Inji Verify",
+          "outcome": "VALID",
+          "comparable": false,
+          "agrees": false,
+          "exchangeId": "99abedbc-4144-403c-8192-e187636616e3"
         },
         "prediction": {
           "status": "supported",
           "reasons": []
         },
         "sequence": "sequenceDiagram\n  participant P as Playground<br/>(BFF)\n  participant I as Inji Certify<br/>(behind the Protocol Tap)\n  participant W as Mock wallet<br/>(wallet)\n  participant L as Mock wallet OpenID4VP code<br/>(inside the wallet, not observable)\n  participant V as Mock verifier<br/>(behind the Protocol Tap)\n  P->>I: Credential offer · 200\n  P-)W: Credential offer (QR / link)\n  W->>I: Credential offer · 200\n  W->>I: Issuer metadata · 200\n  W->>I: Authorization server metadata · 200\n  W->>I: Token exchange · 200\n  W->>I: Credential request · 200\n  P->>V: Create VP request · 201\n  P-)W: Authorization request (QR / link)\n  W->>V: Request object · 200\n  W->>V: DID resolution · 200\n  W--)L: Request to library (inferred)\n  Note over L: T-NONCE-REPLAY: Resubmitted a vp_token captured in an earlier run to this new request\n  L--)W: vp_token built and signed (inferred)\n  W->>V: TAMPERED · Presentation response · 200\n  P->>V: Status poll · 200\n  P->>V: Verification result · 200\n  Note over P: Second opinion from the other verifier · 200 (outside the protocol)",
-        "inspectorUrl": "http://localhost:8100/runs/4e1c01d3-8396-4dcf-a2d3-867d350081d2?view=inspector"
+        "inspectorUrl": "http://localhost:8100/runs/f9de64a5-ecbb-4cbd-a3bc-55c6b30ef0d3?view=inspector"
       },
-      "durationMs": 1010
+      "durationMs": 1007
     },
     {
       "key": "inji-certify → mock-wallet → mock-verifier · vc+sd-jwt · T-EXPIRED · expect EXPIRED",
@@ -3434,12 +3241,12 @@
         "format": "vc+sd-jwt"
       },
       "status": "pass",
-      "runId": "75e1a965-cb77-4564-84aa-b20a5de105cb",
+      "runId": "0f189dfa-e3e0-4525-9617-d9abd6fed441",
       "report": {
-        "runId": "75e1a965-cb77-4564-84aa-b20a5de105cb",
-        "createdAt": "2026-12-09T04:58:15.530Z",
-        "finishedAt": "2026-12-09T04:58:15.658Z",
-        "durationMs": 128,
+        "runId": "0f189dfa-e3e0-4525-9617-d9abd6fed441",
+        "createdAt": "2026-12-10T09:00:38.067Z",
+        "finishedAt": "2026-12-10T09:00:38.200Z",
+        "durationMs": 133,
         "mode": "full",
         "issuer": {
           "role": "issuer",
@@ -3474,28 +3281,28 @@
             "step": "offer_prepared",
             "status": "done",
             "evidenceKind": "adapter",
-            "durationMs": 16
+            "durationMs": 18
           },
           {
             "phase": "issuing",
             "step": "offer_delivered",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 6
+            "durationMs": 5
           },
           {
             "phase": "issuing",
             "step": "oid4vci.token",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 30
+            "durationMs": 31
           },
           {
             "phase": "issuing",
             "step": "oid4vci.credential",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 45
+            "durationMs": 43
           },
           {
             "phase": "holding",
@@ -3509,14 +3316,14 @@
             "step": "request_created",
             "status": "done",
             "evidenceKind": "adapter",
-            "durationMs": 3
+            "durationMs": 4
           },
           {
             "phase": "presenting",
             "step": "request_delivered",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 3
+            "durationMs": 4
           },
           {
             "phase": "presenting",
@@ -3530,29 +3337,29 @@
             "step": "oid4vp.response",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 8
+            "durationMs": 9
           },
           {
             "phase": "verifying",
             "step": "verify.result",
             "status": "done",
             "evidenceKind": "adapter",
-            "durationMs": 10
+            "durationMs": 11
           }
         ],
         "correlation": "exact",
         "findings": [
           {
-            "id": "d3086f85-dafc-4215-8250-3ac8b22109ca",
+            "id": "8b3415f2-d773-4eb2-9ef2-158878f1c7f2",
             "checkId": "VER-002",
             "stage": "verification",
             "severity": "INFO",
             "message": "Second opinion agrees: Mock verifier and Inji Verify both say Valid but expired",
             "specRef": "Playground differential verification (plan §12)",
-            "exchangeId": "e65631a9-3b74-4e19-b720-5224deb279d4"
+            "exchangeId": "80acf336-19bf-4168-87f3-6e8c98074dfa"
           },
           {
-            "id": "3adc9727-2c13-4f92-bbac-dcd76ff18561",
+            "id": "452a6d19-bd96-4b99-815e-87bd58abaf57",
             "checkId": "TAMPER-001",
             "stage": "verification",
             "severity": "PASS",
@@ -3576,7 +3383,7 @@
           "reason": "verificationStatus EXPIRED",
           "comparable": true,
           "agrees": true,
-          "exchangeId": "e65631a9-3b74-4e19-b720-5224deb279d4"
+          "exchangeId": "80acf336-19bf-4168-87f3-6e8c98074dfa"
         },
         "prediction": {
           "status": "supported",
@@ -3589,9 +3396,9 @@
           ]
         },
         "sequence": "sequenceDiagram\n  participant P as Playground<br/>(BFF)\n  participant I as Inji Certify<br/>(behind the Protocol Tap)\n  participant W as Mock wallet<br/>(wallet)\n  participant L as Mock wallet OpenID4VP code<br/>(inside the wallet, not observable)\n  participant V as Mock verifier<br/>(behind the Protocol Tap)\n  Note over I: T-EXPIRED: Issued FarmerCredentialSdJwtExpired (signed with validity in the past) instead of FarmerCredentialSdJwt\n  P->>I: Credential offer · 200\n  P-)W: Credential offer (QR / link)\n  W->>I: Credential offer · 200\n  W->>I: Issuer metadata · 200\n  W->>I: Authorization server metadata · 200\n  W->>I: Token exchange · 200\n  W->>I: Credential request · 200\n  P->>V: Create VP request · 201\n  P-)W: Authorization request (QR / link)\n  W->>V: Request object · 200\n  W->>V: DID resolution · 200\n  W--)L: Request to library (inferred)\n  L--)W: vp_token built and signed (inferred)\n  W->>V: Presentation response · 200\n  P->>V: Status poll · 200\n  P->>V: Verification result · 200\n  Note over P: Second opinion from the other verifier · 200 (outside the protocol)",
-        "inspectorUrl": "http://localhost:8100/runs/75e1a965-cb77-4564-84aa-b20a5de105cb?view=inspector"
+        "inspectorUrl": "http://localhost:8100/runs/0f189dfa-e3e0-4525-9617-d9abd6fed441?view=inspector"
       },
-      "durationMs": 1009
+      "durationMs": 1007
     },
     {
       "key": "inji-certify-mdoc → mock-wallet → mock-verifier · mso_mdoc",
@@ -3609,12 +3416,12 @@
         "format": "mso_mdoc"
       },
       "status": "pass",
-      "runId": "90ae9e84-03b5-4c73-9fcc-94d25dcad6c0",
+      "runId": "22298b55-473c-4343-a01e-0263562cac67",
       "report": {
-        "runId": "90ae9e84-03b5-4c73-9fcc-94d25dcad6c0",
-        "createdAt": "2026-12-09T04:58:16.681Z",
-        "finishedAt": "2026-12-09T04:58:17.096Z",
-        "durationMs": 415,
+        "runId": "22298b55-473c-4343-a01e-0263562cac67",
+        "createdAt": "2026-12-10T09:00:39.200Z",
+        "finishedAt": "2026-12-10T09:00:39.583Z",
+        "durationMs": 383,
         "mode": "full",
         "issuer": {
           "role": "issuer",
@@ -3648,28 +3455,28 @@
             "step": "offer_prepared",
             "status": "done",
             "evidenceKind": "adapter",
-            "durationMs": 46
+            "durationMs": 45
           },
           {
             "phase": "issuing",
             "step": "offer_delivered",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 17
+            "durationMs": 16
           },
           {
             "phase": "issuing",
             "step": "oid4vci.token",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 101
+            "durationMs": 89
           },
           {
             "phase": "issuing",
             "step": "oid4vci.credential",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 213
+            "durationMs": 191
           },
           {
             "phase": "holding",
@@ -3683,14 +3490,14 @@
             "step": "request_created",
             "status": "done",
             "evidenceKind": "adapter",
-            "durationMs": 5
+            "durationMs": 4
           },
           {
             "phase": "presenting",
             "step": "request_delivered",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 4
+            "durationMs": 6
           },
           {
             "phase": "presenting",
@@ -3704,14 +3511,14 @@
             "step": "oid4vp.response",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 15
+            "durationMs": 20
           },
           {
             "phase": "verifying",
             "step": "verify.result",
             "status": "done",
             "evidenceKind": "adapter",
-            "durationMs": 2
+            "durationMs": 3
           }
         ],
         "correlation": "exact",
@@ -3721,9 +3528,9 @@
           "reasons": []
         },
         "sequence": "sequenceDiagram\n  participant P as Playground<br/>(BFF)\n  participant I as Inji Certify (mock mDoc)<br/>(behind the Protocol Tap)\n  participant W as Mock wallet<br/>(wallet)\n  participant L as Mock wallet OpenID4VP code<br/>(inside the wallet, not observable)\n  participant V as Mock verifier<br/>(behind the Protocol Tap)\n  P->>I: Credential offer · 200\n  P-)W: Credential offer (QR / link)\n  W->>I: Credential offer · 200\n  W->>I: Issuer metadata · 200\n  W->>I: Authorization server metadata · 200\n  W->>I: Token exchange · 200\n  W->>I: Credential request · 200\n  P->>V: Create VP request · 201\n  P-)W: Authorization request (QR / link)\n  W->>V: Request object · 200\n  W->>V: DID resolution · 200\n  W--)L: Request to library (inferred)\n  L--)W: vp_token built and signed (inferred)\n  W->>V: Presentation response · 200\n  P->>V: Status poll · 200\n  P->>V: Verification result · 200",
-        "inspectorUrl": "http://localhost:8100/runs/90ae9e84-03b5-4c73-9fcc-94d25dcad6c0?view=inspector"
+        "inspectorUrl": "http://localhost:8100/runs/22298b55-473c-4343-a01e-0263562cac67?view=inspector"
       },
-      "durationMs": 1150
+      "durationMs": 1134
     },
     {
       "key": "inji-certify-mdoc → mock-wallet → mock-verifier · mso_mdoc · T-SIG-FLIP · expect INVALID",
@@ -3744,12 +3551,12 @@
         "format": "mso_mdoc"
       },
       "status": "pass",
-      "runId": "53cc1224-f495-43e1-8feb-63854de53991",
+      "runId": "e2c2ed64-4efa-43cd-93ce-36b95adfa8de",
       "report": {
-        "runId": "53cc1224-f495-43e1-8feb-63854de53991",
-        "createdAt": "2026-12-09T04:58:17.690Z",
-        "finishedAt": "2026-12-09T04:58:17.804Z",
-        "durationMs": 114,
+        "runId": "e2c2ed64-4efa-43cd-93ce-36b95adfa8de",
+        "createdAt": "2026-12-10T09:00:40.208Z",
+        "finishedAt": "2026-12-10T09:00:40.292Z",
+        "durationMs": 84,
         "mode": "full",
         "issuer": {
           "role": "issuer",
@@ -3783,28 +3590,28 @@
             "step": "offer_prepared",
             "status": "done",
             "evidenceKind": "adapter",
-            "durationMs": 17
+            "durationMs": 14
           },
           {
             "phase": "issuing",
             "step": "offer_delivered",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 7
+            "durationMs": 6
           },
           {
             "phase": "issuing",
             "step": "oid4vci.token",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 32
+            "durationMs": 27
           },
           {
             "phase": "issuing",
             "step": "oid4vci.credential",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 30
+            "durationMs": 15
           },
           {
             "phase": "holding",
@@ -3818,7 +3625,7 @@
             "step": "request_created",
             "status": "done",
             "evidenceKind": "adapter",
-            "durationMs": 3
+            "durationMs": 2
           },
           {
             "phase": "presenting",
@@ -3839,7 +3646,7 @@
             "step": "oid4vp.response",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 8
+            "durationMs": 7
           },
           {
             "phase": "verifying",
@@ -3852,13 +3659,13 @@
         "correlation": "exact",
         "findings": [
           {
-            "id": "ce77acb0-185e-4263-a3b8-f36daf0bae26",
+            "id": "15b89c98-ac29-4ad2-9b07-4cb0de4f478d",
             "checkId": "TAMPER-001",
             "stage": "verification",
             "severity": "PASS",
             "message": "Mock verifier rejected the T-SIG-FLIP presentation as expected",
             "specRef": "Playground tamper catalogue (plan §13)",
-            "exchangeId": "aa456012-74c6-40d3-9149-d63b54164d7e"
+            "exchangeId": "a3b9f8f0-441b-4869-bdf6-9651970392ae"
           }
         ],
         "tamper": {
@@ -3867,7 +3674,7 @@
           "mechanism": "wallet-hook",
           "expectedOutcome": "INVALID",
           "summary": "Changed one character of the issuer's signature",
-          "exchangeId": "aa456012-74c6-40d3-9149-d63b54164d7e",
+          "exchangeId": "a3b9f8f0-441b-4869-bdf6-9651970392ae",
           "observedOutcome": "INVALID",
           "detected": true
         },
@@ -3876,9 +3683,9 @@
           "reasons": []
         },
         "sequence": "sequenceDiagram\n  participant P as Playground<br/>(BFF)\n  participant I as Inji Certify (mock mDoc)<br/>(behind the Protocol Tap)\n  participant W as Mock wallet<br/>(wallet)\n  participant L as Mock wallet OpenID4VP code<br/>(inside the wallet, not observable)\n  participant V as Mock verifier<br/>(behind the Protocol Tap)\n  P->>I: Credential offer · 200\n  P-)W: Credential offer (QR / link)\n  W->>I: Credential offer · 200\n  W->>I: Issuer metadata · 200\n  W->>I: Authorization server metadata · 200\n  W->>I: Token exchange · 200\n  W->>I: Credential request · 200\n  P->>V: Create VP request · 201\n  P-)W: Authorization request (QR / link)\n  W->>V: Request object · 200\n  W->>V: DID resolution · 200\n  W--)L: Request to library (inferred)\n  Note over L: T-SIG-FLIP: Changed one character of the issuer's signature\n  L--)W: vp_token built and signed (inferred)\n  W->>V: TAMPERED · Presentation response · 200\n  P->>V: Status poll · 200\n  P->>V: Verification result · 200",
-        "inspectorUrl": "http://localhost:8100/runs/53cc1224-f495-43e1-8feb-63854de53991?view=inspector"
+        "inspectorUrl": "http://localhost:8100/runs/e2c2ed64-4efa-43cd-93ce-36b95adfa8de?view=inspector"
       },
-      "durationMs": 1009
+      "durationMs": 1007
     },
     {
       "key": "inji-certify-mdoc → mock-wallet → mock-verifier · mso_mdoc · T-CLAIM-EDIT · expect INVALID",
@@ -3899,12 +3706,12 @@
         "format": "mso_mdoc"
       },
       "status": "pass",
-      "runId": "d4f601fe-3345-4bf1-9e78-a5d899ac6755",
+      "runId": "546a6bde-9627-4143-865a-37e73e3c754d",
       "report": {
-        "runId": "d4f601fe-3345-4bf1-9e78-a5d899ac6755",
-        "createdAt": "2026-12-09T04:58:18.699Z",
-        "finishedAt": "2026-12-09T04:58:18.797Z",
-        "durationMs": 98,
+        "runId": "546a6bde-9627-4143-865a-37e73e3c754d",
+        "createdAt": "2026-12-10T09:00:41.215Z",
+        "finishedAt": "2026-12-10T09:00:41.320Z",
+        "durationMs": 105,
         "mode": "full",
         "issuer": {
           "role": "issuer",
@@ -3952,14 +3759,14 @@
             "step": "oid4vci.token",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 32
+            "durationMs": 35
           },
           {
             "phase": "issuing",
             "step": "oid4vci.credential",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 19
+            "durationMs": 18
           },
           {
             "phase": "holding",
@@ -3994,7 +3801,7 @@
             "step": "oid4vp.response",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 9
+            "durationMs": 12
           },
           {
             "phase": "verifying",
@@ -4007,13 +3814,13 @@
         "correlation": "exact",
         "findings": [
           {
-            "id": "f0f6ac32-ec0b-490c-b7c9-bd61a4a3a0ab",
+            "id": "b6516f50-5861-449f-b0e6-f1638016291b",
             "checkId": "TAMPER-001",
             "stage": "verification",
             "severity": "PASS",
             "message": "Mock verifier rejected the T-CLAIM-EDIT presentation as expected",
             "specRef": "Playground tamper catalogue (plan §13)",
-            "exchangeId": "03623cc3-6306-46ee-b5a2-7466c563d438"
+            "exchangeId": "f229af0a-3db2-44bb-9fad-838dc33bda93"
           }
         ],
         "tamper": {
@@ -4022,7 +3829,7 @@
           "mechanism": "wallet-hook",
           "expectedOutcome": "INVALID",
           "summary": "Changed one claim value after issuance",
-          "exchangeId": "03623cc3-6306-46ee-b5a2-7466c563d438",
+          "exchangeId": "f229af0a-3db2-44bb-9fad-838dc33bda93",
           "observedOutcome": "INVALID",
           "detected": true
         },
@@ -4031,9 +3838,9 @@
           "reasons": []
         },
         "sequence": "sequenceDiagram\n  participant P as Playground<br/>(BFF)\n  participant I as Inji Certify (mock mDoc)<br/>(behind the Protocol Tap)\n  participant W as Mock wallet<br/>(wallet)\n  participant L as Mock wallet OpenID4VP code<br/>(inside the wallet, not observable)\n  participant V as Mock verifier<br/>(behind the Protocol Tap)\n  P->>I: Credential offer · 200\n  P-)W: Credential offer (QR / link)\n  W->>I: Credential offer · 200\n  W->>I: Issuer metadata · 200\n  W->>I: Authorization server metadata · 200\n  W->>I: Token exchange · 200\n  W->>I: Credential request · 200\n  P->>V: Create VP request · 201\n  P-)W: Authorization request (QR / link)\n  W->>V: Request object · 200\n  W->>V: DID resolution · 200\n  W--)L: Request to library (inferred)\n  Note over L: T-CLAIM-EDIT: Changed one claim value after issuance\n  L--)W: vp_token built and signed (inferred)\n  W->>V: TAMPERED · Presentation response · 200\n  P->>V: Status poll · 200\n  P->>V: Verification result · 200",
-        "inspectorUrl": "http://localhost:8100/runs/d4f601fe-3345-4bf1-9e78-a5d899ac6755?view=inspector"
+        "inspectorUrl": "http://localhost:8100/runs/546a6bde-9627-4143-865a-37e73e3c754d?view=inspector"
       },
-      "durationMs": 1008
+      "durationMs": 1007
     },
     {
       "key": "inji-certify → mock-wallet → inji-verify-collab · vc+sd-jwt",
@@ -4051,12 +3858,12 @@
         "format": "vc+sd-jwt"
       },
       "status": "pass",
-      "runId": "3003bda9-7213-4283-ae07-a8918d5c19cf",
+      "runId": "25f81cbf-d223-42fc-81db-a7d06f893f01",
       "report": {
-        "runId": "3003bda9-7213-4283-ae07-a8918d5c19cf",
-        "createdAt": "2026-12-09T04:58:19.706Z",
-        "finishedAt": "2026-12-09T04:58:22.381Z",
-        "durationMs": 2675,
+        "runId": "25f81cbf-d223-42fc-81db-a7d06f893f01",
+        "createdAt": "2026-12-10T09:00:42.222Z",
+        "finishedAt": "2026-12-10T09:00:45.410Z",
+        "durationMs": 3188,
         "mode": "full",
         "issuer": {
           "role": "issuer",
@@ -4091,14 +3898,14 @@
             "step": "offer_prepared",
             "status": "done",
             "evidenceKind": "adapter",
-            "durationMs": 20
+            "durationMs": 18
           },
           {
             "phase": "issuing",
             "step": "offer_delivered",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 6
+            "durationMs": 5
           },
           {
             "phase": "issuing",
@@ -4126,14 +3933,14 @@
             "step": "request_created",
             "status": "done",
             "evidenceKind": "adapter",
-            "durationMs": 362
+            "durationMs": 301
           },
           {
             "phase": "presenting",
             "step": "request_delivered",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 631
+            "durationMs": 838
           },
           {
             "phase": "presenting",
@@ -4147,26 +3954,26 @@
             "step": "oid4vp.response",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 568
+            "durationMs": 576
           },
           {
             "phase": "verifying",
             "step": "verify.result",
             "status": "done",
             "evidenceKind": "adapter",
-            "durationMs": 254
+            "durationMs": 321
           }
         ],
         "correlation": "exact",
         "findings": [
           {
-            "id": "3b36f909-5164-4244-a698-5689d8ca56fe",
+            "id": "09336835-6e40-40d9-b253-a1454bbb0e0a",
             "checkId": "VER-002",
             "stage": "verification",
             "severity": "INFO",
             "message": "Second opinion agrees: Inji Verify (MOSIP Collab) and Inji Verify both say Valid",
             "specRef": "Playground differential verification (plan §12)",
-            "exchangeId": "8fcfaaa6-d798-4a3f-9186-470ab6ac6f5f"
+            "exchangeId": "a919ed31-817d-487c-b6c0-2e51974811b6"
           }
         ],
         "secondOpinion": {
@@ -4175,16 +3982,16 @@
           "outcome": "VALID",
           "comparable": true,
           "agrees": true,
-          "exchangeId": "8fcfaaa6-d798-4a3f-9186-470ab6ac6f5f"
+          "exchangeId": "a919ed31-817d-487c-b6c0-2e51974811b6"
         },
         "prediction": {
           "status": "supported",
           "reasons": []
         },
         "sequence": "sequenceDiagram\n  participant P as Playground<br/>(BFF)\n  participant I as Inji Certify<br/>(behind the Protocol Tap)\n  participant W as Mock wallet<br/>(wallet)\n  participant L as Mock wallet OpenID4VP code<br/>(inside the wallet, not observable)\n  participant V as Inji Verify (MOSIP Collab)<br/>(behind the Protocol Tap)\n  P->>I: Credential offer · 200\n  P-)W: Credential offer (QR / link)\n  W->>I: Credential offer · 200\n  W->>I: Issuer metadata · 200\n  W->>I: Authorization server metadata · 200\n  W->>I: Token exchange · 200\n  W->>I: Credential request · 200\n  P->>V: Create VP request · 201\n  P-)W: Authorization request (QR / link)\n  W->>V: Request object · 200\n  W->>V: DID resolution · 200\n  W--)L: Request to library (inferred)\n  L--)W: vp_token built and signed (inferred)\n  W->>V: Presentation response · 200\n  P->>V: Status poll · 200\n  P->>V: Verification result · 200\n  Note over P: Second opinion from the other verifier · 200 (outside the protocol)",
-        "inspectorUrl": "http://localhost:8100/runs/3003bda9-7213-4283-ae07-a8918d5c19cf?view=inspector"
+        "inspectorUrl": "http://localhost:8100/runs/25f81cbf-d223-42fc-81db-a7d06f893f01?view=inspector"
       },
-      "durationMs": 3010
+      "durationMs": 4014
     },
     {
       "key": "inji-certify → mock-wallet → inji-verify-collab · vc+sd-jwt · T-SIG-FLIP · expect INVALID",
@@ -4205,12 +4012,12 @@
         "format": "vc+sd-jwt"
       },
       "status": "pass",
-      "runId": "3f324bd8-3bf8-47bb-95be-6281de8f5254",
+      "runId": "1ee444f2-2ae5-4118-b3f9-184a99d52608",
       "report": {
-        "runId": "3f324bd8-3bf8-47bb-95be-6281de8f5254",
-        "createdAt": "2026-12-09T04:58:22.716Z",
-        "finishedAt": "2026-12-09T04:58:24.153Z",
-        "durationMs": 1437,
+        "runId": "1ee444f2-2ae5-4118-b3f9-184a99d52608",
+        "createdAt": "2026-12-10T09:00:46.236Z",
+        "finishedAt": "2026-12-10T09:00:48.071Z",
+        "durationMs": 1835,
         "mode": "full",
         "issuer": {
           "role": "issuer",
@@ -4245,7 +4052,7 @@
             "step": "offer_prepared",
             "status": "done",
             "evidenceKind": "adapter",
-            "durationMs": 15
+            "durationMs": 17
           },
           {
             "phase": "issuing",
@@ -4259,35 +4066,35 @@
             "step": "oid4vci.token",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 26
+            "durationMs": 28
           },
           {
             "phase": "issuing",
             "step": "oid4vci.credential",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 40
+            "durationMs": 46
           },
           {
             "phase": "holding",
             "step": "credential_held",
             "status": "done",
             "evidenceKind": "adapter",
-            "durationMs": 0
+            "durationMs": 1
           },
           {
             "phase": "presenting",
             "step": "request_created",
             "status": "done",
             "evidenceKind": "adapter",
-            "durationMs": 221
+            "durationMs": 286
           },
           {
             "phase": "presenting",
             "step": "request_delivered",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 222
+            "durationMs": 285
           },
           {
             "phase": "presenting",
@@ -4301,35 +4108,35 @@
             "step": "oid4vp.response",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 462
+            "durationMs": 573
           },
           {
             "phase": "verifying",
             "step": "verify.result",
             "status": "done",
             "evidenceKind": "adapter",
-            "durationMs": 237
+            "durationMs": 325
           }
         ],
         "correlation": "exact",
         "findings": [
           {
-            "id": "ee06b9b5-b36c-40b9-8407-7f851797e4ba",
+            "id": "50920819-292f-4e72-9309-26d0b63ebf16",
             "checkId": "VER-002",
             "stage": "verification",
             "severity": "INFO",
             "message": "Second opinion agrees: Inji Verify (MOSIP Collab) and Inji Verify both say Invalid",
             "specRef": "Playground differential verification (plan §12)",
-            "exchangeId": "334978dc-8263-48bb-ac0e-f77c7be4a5d9"
+            "exchangeId": "313c8db8-a8cc-4224-8103-0b85c74d2604"
           },
           {
-            "id": "9b705295-c2de-45fb-b1a4-1beb47ef06e8",
+            "id": "cb177d86-2c7a-40eb-8eee-13f76f6d33b0",
             "checkId": "TAMPER-001",
             "stage": "verification",
             "severity": "PASS",
             "message": "Inji Verify (MOSIP Collab) rejected the T-SIG-FLIP presentation as expected",
             "specRef": "Playground tamper catalogue (plan §13)",
-            "exchangeId": "ad05159c-9544-4b16-aa0e-d92e2cdfd51c"
+            "exchangeId": "446d15d8-c44a-47ba-bd83-3dcb94c6a525"
           }
         ],
         "tamper": {
@@ -4338,7 +4145,7 @@
           "mechanism": "wallet-hook",
           "expectedOutcome": "INVALID",
           "summary": "Changed one character of the issuer's signature",
-          "exchangeId": "ad05159c-9544-4b16-aa0e-d92e2cdfd51c",
+          "exchangeId": "446d15d8-c44a-47ba-bd83-3dcb94c6a525",
           "observedOutcome": "INVALID",
           "detected": true
         },
@@ -4349,16 +4156,16 @@
           "reason": "verificationStatus INVALID",
           "comparable": true,
           "agrees": true,
-          "exchangeId": "334978dc-8263-48bb-ac0e-f77c7be4a5d9"
+          "exchangeId": "313c8db8-a8cc-4224-8103-0b85c74d2604"
         },
         "prediction": {
           "status": "supported",
           "reasons": []
         },
         "sequence": "sequenceDiagram\n  participant P as Playground<br/>(BFF)\n  participant I as Inji Certify<br/>(behind the Protocol Tap)\n  participant W as Mock wallet<br/>(wallet)\n  participant L as Mock wallet OpenID4VP code<br/>(inside the wallet, not observable)\n  participant V as Inji Verify (MOSIP Collab)<br/>(behind the Protocol Tap)\n  P->>I: Credential offer · 200\n  P-)W: Credential offer (QR / link)\n  W->>I: Credential offer · 200\n  W->>I: Issuer metadata · 200\n  W->>I: Authorization server metadata · 200\n  W->>I: Token exchange · 200\n  W->>I: Credential request · 200\n  P->>V: Create VP request · 201\n  P-)W: Authorization request (QR / link)\n  W->>V: Request object · 200\n  W->>V: DID resolution · 200\n  W--)L: Request to library (inferred)\n  Note over L: T-SIG-FLIP: Changed one character of the issuer's signature\n  L--)W: vp_token built and signed (inferred)\n  W->>V: TAMPERED · Presentation response · 200\n  P->>V: Status poll · 200\n  P->>V: Verification result · 200\n  Note over P: Second opinion from the other verifier · 200 (outside the protocol)",
-        "inspectorUrl": "http://localhost:8100/runs/3f324bd8-3bf8-47bb-95be-6281de8f5254?view=inspector"
+        "inspectorUrl": "http://localhost:8100/runs/1ee444f2-2ae5-4118-b3f9-184a99d52608?view=inspector"
       },
-      "durationMs": 2014
+      "durationMs": 2008
     },
     {
       "key": "inji-certify → mock-wallet → inji-verify-collab · vc+sd-jwt · T-CLAIM-EDIT · expect INVALID",
@@ -4379,12 +4186,186 @@
         "format": "vc+sd-jwt"
       },
       "status": "pass",
-      "runId": "198c590a-2c00-4641-a5a6-82445b1b3e48",
+      "runId": "22c8647e-d5f3-40ee-93c8-af6ac4d71ed4",
       "report": {
-        "runId": "198c590a-2c00-4641-a5a6-82445b1b3e48",
-        "createdAt": "2026-12-09T04:58:24.730Z",
-        "finishedAt": "2026-12-09T04:58:26.183Z",
-        "durationMs": 1453,
+        "runId": "22c8647e-d5f3-40ee-93c8-af6ac4d71ed4",
+        "createdAt": "2026-12-10T09:00:48.244Z",
+        "finishedAt": "2026-12-10T09:00:50.059Z",
+        "durationMs": 1815,
+        "mode": "full",
+        "issuer": {
+          "role": "issuer",
+          "id": "inji-certify",
+          "displayName": "Inji Certify",
+          "version": "0.14.0"
+        },
+        "wallet": {
+          "role": "wallet",
+          "id": "mock-wallet",
+          "displayName": "Mock wallet",
+          "version": "0.1.0"
+        },
+        "verifier": {
+          "role": "verifier",
+          "id": "inji-verify-collab",
+          "displayName": "Inji Verify (MOSIP Collab)",
+          "version": "collab"
+        },
+        "format": "vc+sd-jwt",
+        "credentialConfigurationId": "FarmerCredentialSdJwt",
+        "proofType": "ES256",
+        "grantType": "pre-authorized_code",
+        "presentationFlow": "cross-device-qr",
+        "expectedOutcome": "INVALID",
+        "observedOutcome": "INVALID",
+        "verdict": "PASS",
+        "passed": true,
+        "steps": [
+          {
+            "phase": "issuing",
+            "step": "offer_prepared",
+            "status": "done",
+            "evidenceKind": "adapter",
+            "durationMs": 17
+          },
+          {
+            "phase": "issuing",
+            "step": "offer_delivered",
+            "status": "done",
+            "evidenceKind": "tap",
+            "durationMs": 4
+          },
+          {
+            "phase": "issuing",
+            "step": "oid4vci.token",
+            "status": "done",
+            "evidenceKind": "tap",
+            "durationMs": 25
+          },
+          {
+            "phase": "issuing",
+            "step": "oid4vci.credential",
+            "status": "done",
+            "evidenceKind": "tap",
+            "durationMs": 38
+          },
+          {
+            "phase": "holding",
+            "step": "credential_held",
+            "status": "done",
+            "evidenceKind": "adapter",
+            "durationMs": 1
+          },
+          {
+            "phase": "presenting",
+            "step": "request_created",
+            "status": "done",
+            "evidenceKind": "adapter",
+            "durationMs": 282
+          },
+          {
+            "phase": "presenting",
+            "step": "request_delivered",
+            "status": "done",
+            "evidenceKind": "tap",
+            "durationMs": 294
+          },
+          {
+            "phase": "presenting",
+            "step": "oid4vp.request_object",
+            "status": "done",
+            "evidenceKind": "tap",
+            "durationMs": 0
+          },
+          {
+            "phase": "presenting",
+            "step": "oid4vp.response",
+            "status": "done",
+            "evidenceKind": "tap",
+            "durationMs": 578
+          },
+          {
+            "phase": "verifying",
+            "step": "verify.result",
+            "status": "done",
+            "evidenceKind": "adapter",
+            "durationMs": 307
+          }
+        ],
+        "correlation": "exact",
+        "findings": [
+          {
+            "id": "813f47df-9839-434c-bfbb-c06f11537f08",
+            "checkId": "VER-002",
+            "stage": "verification",
+            "severity": "INFO",
+            "message": "Second opinion agrees: Inji Verify (MOSIP Collab) and Inji Verify both say Invalid",
+            "specRef": "Playground differential verification (plan §12)",
+            "exchangeId": "f43f249d-d920-4059-b2ff-e90fbde465d2"
+          },
+          {
+            "id": "59e51de3-bc3e-4002-8459-ca6dc122a108",
+            "checkId": "TAMPER-001",
+            "stage": "verification",
+            "severity": "PASS",
+            "message": "Inji Verify (MOSIP Collab) rejected the T-CLAIM-EDIT presentation as expected",
+            "specRef": "Playground tamper catalogue (plan §13)",
+            "exchangeId": "c772ff8e-6ff3-491c-a4af-2d1b3d2c5b1f"
+          }
+        ],
+        "tamper": {
+          "id": "T-CLAIM-EDIT",
+          "label": "Edited claim",
+          "mechanism": "wallet-hook",
+          "expectedOutcome": "INVALID",
+          "summary": "Changed one claim value after issuance",
+          "exchangeId": "c772ff8e-6ff3-491c-a4af-2d1b3d2c5b1f",
+          "observedOutcome": "INVALID",
+          "detected": true
+        },
+        "secondOpinion": {
+          "verifierId": "inji-verify",
+          "displayName": "Inji Verify",
+          "outcome": "INVALID",
+          "reason": "verificationStatus INVALID",
+          "comparable": true,
+          "agrees": true,
+          "exchangeId": "f43f249d-d920-4059-b2ff-e90fbde465d2"
+        },
+        "prediction": {
+          "status": "supported",
+          "reasons": []
+        },
+        "sequence": "sequenceDiagram\n  participant P as Playground<br/>(BFF)\n  participant I as Inji Certify<br/>(behind the Protocol Tap)\n  participant W as Mock wallet<br/>(wallet)\n  participant L as Mock wallet OpenID4VP code<br/>(inside the wallet, not observable)\n  participant V as Inji Verify (MOSIP Collab)<br/>(behind the Protocol Tap)\n  P->>I: Credential offer · 200\n  P-)W: Credential offer (QR / link)\n  W->>I: Credential offer · 200\n  W->>I: Issuer metadata · 200\n  W->>I: Authorization server metadata · 200\n  W->>I: Token exchange · 200\n  W->>I: Credential request · 200\n  P->>V: Create VP request · 201\n  P-)W: Authorization request (QR / link)\n  W->>V: Request object · 200\n  W->>V: DID resolution · 200\n  W--)L: Request to library (inferred)\n  Note over L: T-CLAIM-EDIT: Changed one claim value after issuance\n  L--)W: vp_token built and signed (inferred)\n  W->>V: TAMPERED · Presentation response · 200\n  P->>V: Status poll · 200\n  P->>V: Verification result · 200\n  Note over P: Second opinion from the other verifier · 200 (outside the protocol)",
+        "inspectorUrl": "http://localhost:8100/runs/22c8647e-d5f3-40ee-93c8-af6ac4d71ed4?view=inspector"
+      },
+      "durationMs": 2007
+    },
+    {
+      "key": "inji-certify → mock-wallet → inji-verify-collab · vc+sd-jwt · T-WRONG-TYPE · expect INVALID",
+      "config": {
+        "mode": "full",
+        "grantType": "pre-authorized_code",
+        "presentationFlow": "cross-device-qr",
+        "expectedOutcome": "INVALID",
+        "labels": {
+          "suite": "nightly"
+        },
+        "tamper": {
+          "id": "T-WRONG-TYPE"
+        },
+        "issuerId": "inji-certify",
+        "walletId": "mock-wallet",
+        "verifierId": "inji-verify-collab",
+        "format": "vc+sd-jwt"
+      },
+      "status": "pass",
+      "runId": "39461d31-c79a-4d8e-9f05-0a69ebcd0e4a",
+      "report": {
+        "runId": "39461d31-c79a-4d8e-9f05-0a69ebcd0e4a",
+        "createdAt": "2026-12-10T09:00:50.251Z",
+        "finishedAt": "2026-12-10T09:00:52.050Z",
+        "durationMs": 1799,
         "mode": "full",
         "issuer": {
           "role": "issuer",
@@ -4426,195 +4407,21 @@
             "step": "offer_delivered",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 5
+            "durationMs": 4
           },
           {
             "phase": "issuing",
             "step": "oid4vci.token",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 42
+            "durationMs": 24
           },
           {
             "phase": "issuing",
             "step": "oid4vci.credential",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 39
-          },
-          {
-            "phase": "holding",
-            "step": "credential_held",
-            "status": "done",
-            "evidenceKind": "adapter",
-            "durationMs": 3
-          },
-          {
-            "phase": "presenting",
-            "step": "request_created",
-            "status": "done",
-            "evidenceKind": "adapter",
-            "durationMs": 218
-          },
-          {
-            "phase": "presenting",
-            "step": "request_delivered",
-            "status": "done",
-            "evidenceKind": "tap",
-            "durationMs": 221
-          },
-          {
-            "phase": "presenting",
-            "step": "oid4vp.request_object",
-            "status": "done",
-            "evidenceKind": "tap",
-            "durationMs": 0
-          },
-          {
-            "phase": "presenting",
-            "step": "oid4vp.response",
-            "status": "done",
-            "evidenceKind": "tap",
-            "durationMs": 468
-          },
-          {
-            "phase": "verifying",
-            "step": "verify.result",
-            "status": "done",
-            "evidenceKind": "adapter",
-            "durationMs": 235
-          }
-        ],
-        "correlation": "exact",
-        "findings": [
-          {
-            "id": "b0e49bc5-f557-4ee8-99ca-58ceb718466d",
-            "checkId": "VER-002",
-            "stage": "verification",
-            "severity": "INFO",
-            "message": "Second opinion agrees: Inji Verify (MOSIP Collab) and Inji Verify both say Invalid",
-            "specRef": "Playground differential verification (plan §12)",
-            "exchangeId": "debdf4e7-ab91-4d2c-abea-599e1c9539b1"
-          },
-          {
-            "id": "4ba84d04-4b4e-4f2f-8c1b-96382efa7686",
-            "checkId": "TAMPER-001",
-            "stage": "verification",
-            "severity": "PASS",
-            "message": "Inji Verify (MOSIP Collab) rejected the T-CLAIM-EDIT presentation as expected",
-            "specRef": "Playground tamper catalogue (plan §13)",
-            "exchangeId": "00fc7043-8b2d-4831-bbf5-8552f12e2574"
-          }
-        ],
-        "tamper": {
-          "id": "T-CLAIM-EDIT",
-          "label": "Edited claim",
-          "mechanism": "wallet-hook",
-          "expectedOutcome": "INVALID",
-          "summary": "Changed one claim value after issuance",
-          "exchangeId": "00fc7043-8b2d-4831-bbf5-8552f12e2574",
-          "observedOutcome": "INVALID",
-          "detected": true
-        },
-        "secondOpinion": {
-          "verifierId": "inji-verify",
-          "displayName": "Inji Verify",
-          "outcome": "INVALID",
-          "reason": "verificationStatus INVALID",
-          "comparable": true,
-          "agrees": true,
-          "exchangeId": "debdf4e7-ab91-4d2c-abea-599e1c9539b1"
-        },
-        "prediction": {
-          "status": "supported",
-          "reasons": []
-        },
-        "sequence": "sequenceDiagram\n  participant P as Playground<br/>(BFF)\n  participant I as Inji Certify<br/>(behind the Protocol Tap)\n  participant W as Mock wallet<br/>(wallet)\n  participant L as Mock wallet OpenID4VP code<br/>(inside the wallet, not observable)\n  participant V as Inji Verify (MOSIP Collab)<br/>(behind the Protocol Tap)\n  P->>I: Credential offer · 200\n  P-)W: Credential offer (QR / link)\n  W->>I: Credential offer · 200\n  W->>I: Issuer metadata · 200\n  W->>I: Authorization server metadata · 200\n  W->>I: Token exchange · 200\n  W->>I: Credential request · 200\n  P->>V: Create VP request · 201\n  P-)W: Authorization request (QR / link)\n  W->>V: Request object · 200\n  W->>V: DID resolution · 200\n  W--)L: Request to library (inferred)\n  Note over L: T-CLAIM-EDIT: Changed one claim value after issuance\n  L--)W: vp_token built and signed (inferred)\n  W->>V: TAMPERED · Presentation response · 200\n  P->>V: Status poll · 200\n  P->>V: Verification result · 200\n  Note over P: Second opinion from the other verifier · 200 (outside the protocol)",
-        "inspectorUrl": "http://localhost:8100/runs/198c590a-2c00-4641-a5a6-82445b1b3e48?view=inspector"
-      },
-      "durationMs": 2008
-    },
-    {
-      "key": "inji-certify → mock-wallet → inji-verify-collab · vc+sd-jwt · T-WRONG-TYPE · expect INVALID",
-      "config": {
-        "mode": "full",
-        "grantType": "pre-authorized_code",
-        "presentationFlow": "cross-device-qr",
-        "expectedOutcome": "INVALID",
-        "labels": {
-          "suite": "nightly"
-        },
-        "tamper": {
-          "id": "T-WRONG-TYPE"
-        },
-        "issuerId": "inji-certify",
-        "walletId": "mock-wallet",
-        "verifierId": "inji-verify-collab",
-        "format": "vc+sd-jwt"
-      },
-      "status": "pass",
-      "runId": "a614b1d3-4c0a-41b4-b99e-da44dc352c7a",
-      "report": {
-        "runId": "a614b1d3-4c0a-41b4-b99e-da44dc352c7a",
-        "createdAt": "2026-12-09T04:58:26.738Z",
-        "finishedAt": "2026-12-09T04:58:28.153Z",
-        "durationMs": 1415,
-        "mode": "full",
-        "issuer": {
-          "role": "issuer",
-          "id": "inji-certify",
-          "displayName": "Inji Certify",
-          "version": "0.14.0"
-        },
-        "wallet": {
-          "role": "wallet",
-          "id": "mock-wallet",
-          "displayName": "Mock wallet",
-          "version": "0.1.0"
-        },
-        "verifier": {
-          "role": "verifier",
-          "id": "inji-verify-collab",
-          "displayName": "Inji Verify (MOSIP Collab)",
-          "version": "collab"
-        },
-        "format": "vc+sd-jwt",
-        "credentialConfigurationId": "FarmerCredentialSdJwt",
-        "proofType": "ES256",
-        "grantType": "pre-authorized_code",
-        "presentationFlow": "cross-device-qr",
-        "expectedOutcome": "INVALID",
-        "observedOutcome": "INVALID",
-        "verdict": "PASS",
-        "passed": true,
-        "steps": [
-          {
-            "phase": "issuing",
-            "step": "offer_prepared",
-            "status": "done",
-            "evidenceKind": "adapter",
-            "durationMs": 15
-          },
-          {
-            "phase": "issuing",
-            "step": "offer_delivered",
-            "status": "done",
-            "evidenceKind": "tap",
-            "durationMs": 5
-          },
-          {
-            "phase": "issuing",
-            "step": "oid4vci.token",
-            "status": "done",
-            "evidenceKind": "tap",
-            "durationMs": 26
-          },
-          {
-            "phase": "issuing",
-            "step": "oid4vci.credential",
-            "status": "done",
-            "evidenceKind": "tap",
-            "durationMs": 40
+            "durationMs": 45
           },
           {
             "phase": "holding",
@@ -4628,14 +4435,14 @@
             "step": "request_created",
             "status": "done",
             "evidenceKind": "adapter",
-            "durationMs": 217
+            "durationMs": 278
           },
           {
             "phase": "presenting",
             "step": "request_delivered",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 220
+            "durationMs": 283
           },
           {
             "phase": "presenting",
@@ -4649,44 +4456,44 @@
             "step": "oid4vp.response",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 454
+            "durationMs": 570
           },
           {
             "phase": "verifying",
             "step": "verify.result",
             "status": "done",
             "evidenceKind": "adapter",
-            "durationMs": 234
+            "durationMs": 309
           }
         ],
         "correlation": "exact",
         "findings": [
           {
-            "id": "ce08fa96-b00c-4e78-8def-55a13a86d743",
+            "id": "21537752-fc70-4bf8-ab4a-78a87e3ffbb7",
             "checkId": "TAMPER-002",
             "stage": "presentation",
             "severity": "INFO",
             "message": "The verifier refused the tampered submission at direct_post with HTTP 400",
             "specRef": "OpenID4VP — response mode direct_post",
-            "exchangeId": "aa857f31-9b09-43f6-bc41-ac90f0e01a79"
+            "exchangeId": "99edb35a-a335-4820-b703-5c1b645cec83"
           },
           {
-            "id": "354fc767-baad-453e-b8b4-6bdf171056c1",
+            "id": "39f5ca23-4bac-4639-b12b-0a8f56b4bf3d",
             "checkId": "VER-002",
             "stage": "verification",
             "severity": "INFO",
             "message": "Second opinion on the presented credential alone: Inji Verify says Valid. Not compared with Inji Verify (MOSIP Collab)'s Invalid: this run is judged on presentation checks (requested type, holder binding, nonce) that a credential-only check does not make",
             "specRef": "Playground differential verification (plan §12)",
-            "exchangeId": "08507048-1e90-4535-95b6-135271906c68"
+            "exchangeId": "aba825e0-3256-44de-9637-01abda4045b6"
           },
           {
-            "id": "722d588b-46bc-4e3a-bee7-749693dd1fcd",
+            "id": "0f6ad2a6-a2c7-4abb-ab43-c378c6b1fb7f",
             "checkId": "TAMPER-001",
             "stage": "verification",
             "severity": "PASS",
             "message": "Inji Verify (MOSIP Collab) rejected the T-WRONG-TYPE presentation as expected",
             "specRef": "Playground tamper catalogue (plan §13)",
-            "exchangeId": "aa857f31-9b09-43f6-bc41-ac90f0e01a79"
+            "exchangeId": "99edb35a-a335-4820-b703-5c1b645cec83"
           }
         ],
         "tamper": {
@@ -4695,7 +4502,7 @@
           "mechanism": "wallet-hook",
           "expectedOutcome": "INVALID",
           "summary": "Presented a credential that does not satisfy the request",
-          "exchangeId": "aa857f31-9b09-43f6-bc41-ac90f0e01a79",
+          "exchangeId": "99edb35a-a335-4820-b703-5c1b645cec83",
           "observedOutcome": "INVALID",
           "detected": true
         },
@@ -4705,7 +4512,7 @@
           "outcome": "VALID",
           "comparable": false,
           "agrees": false,
-          "exchangeId": "08507048-1e90-4535-95b6-135271906c68"
+          "exchangeId": "aba825e0-3256-44de-9637-01abda4045b6"
         },
         "prediction": {
           "status": "supported",
@@ -4717,7 +4524,7 @@
           ]
         },
         "sequence": "sequenceDiagram\n  participant P as Playground<br/>(BFF)\n  participant I as Inji Certify<br/>(behind the Protocol Tap)\n  participant W as Mock wallet<br/>(wallet)\n  participant L as Mock wallet OpenID4VP code<br/>(inside the wallet, not observable)\n  participant V as Inji Verify (MOSIP Collab)<br/>(behind the Protocol Tap)\n  P->>I: Credential offer · 200\n  P-)W: Credential offer (QR / link)\n  W->>I: Credential offer · 200\n  W->>I: Issuer metadata · 200\n  W->>I: Authorization server metadata · 200\n  W->>I: Token exchange · 200\n  W->>I: Credential request · 200\n  P->>V: Create VP request · 201\n  P-)W: Authorization request (QR / link)\n  W->>V: Request object · 200\n  W->>V: DID resolution · 200\n  W--)L: Request to library (inferred)\n  Note over L: T-WRONG-TYPE: Presented a credential that does not satisfy the request\n  L--)W: vp_token built and signed (inferred)\n  W-xV: TAMPERED · Presentation response · 400\n  P->>V: Status poll · 200\n  P-xV: Verification result · 404\n  Note over P: Second opinion from the other verifier · 200 (outside the protocol)",
-        "inspectorUrl": "http://localhost:8100/runs/a614b1d3-4c0a-41b4-b99e-da44dc352c7a?view=inspector"
+        "inspectorUrl": "http://localhost:8100/runs/39461d31-c79a-4d8e-9f05-0a69ebcd0e4a?view=inspector"
       },
       "durationMs": 2009
     },
@@ -4740,12 +4547,12 @@
         "format": "vc+sd-jwt"
       },
       "status": "pass",
-      "runId": "60412ac6-cd6e-4672-967d-bdc64c3c4ba5",
+      "runId": "5b2688c4-31bf-4366-a883-37f3f6a43331",
       "report": {
-        "runId": "60412ac6-cd6e-4672-967d-bdc64c3c4ba5",
-        "createdAt": "2026-12-09T04:58:28.747Z",
-        "finishedAt": "2026-12-09T04:58:33.263Z",
-        "durationMs": 4516,
+        "runId": "5b2688c4-31bf-4366-a883-37f3f6a43331",
+        "createdAt": "2026-12-10T09:00:52.261Z",
+        "finishedAt": "2026-12-10T09:00:54.096Z",
+        "durationMs": 1835,
         "mode": "full",
         "issuer": {
           "role": "issuer",
@@ -4780,49 +4587,49 @@
             "step": "offer_prepared",
             "status": "done",
             "evidenceKind": "adapter",
-            "durationMs": 17
+            "durationMs": 16
           },
           {
             "phase": "issuing",
             "step": "offer_delivered",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 6
+            "durationMs": 4
           },
           {
             "phase": "issuing",
             "step": "oid4vci.token",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 28
+            "durationMs": 24
           },
           {
             "phase": "issuing",
             "step": "oid4vci.credential",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 48
+            "durationMs": 36
           },
           {
             "phase": "holding",
             "step": "credential_held",
             "status": "done",
             "evidenceKind": "adapter",
-            "durationMs": 2
+            "durationMs": 1
           },
           {
             "phase": "presenting",
             "step": "request_created",
             "status": "done",
             "evidenceKind": "adapter",
-            "durationMs": 217
+            "durationMs": 291
           },
           {
             "phase": "presenting",
             "step": "request_delivered",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 3298
+            "durationMs": 296
           },
           {
             "phase": "presenting",
@@ -4836,44 +4643,44 @@
             "step": "oid4vp.response",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 465
+            "durationMs": 594
           },
           {
             "phase": "verifying",
             "step": "verify.result",
             "status": "done",
             "evidenceKind": "adapter",
-            "durationMs": 232
+            "durationMs": 305
           }
         ],
         "correlation": "exact",
         "findings": [
           {
-            "id": "32886d81-a5f2-4586-958e-2a20d4dc7740",
+            "id": "54a2ff7f-07d8-48f9-9b26-8a2549d28123",
             "checkId": "TAMPER-002",
             "stage": "presentation",
             "severity": "INFO",
             "message": "The verifier refused the tampered submission at direct_post with HTTP 400",
             "specRef": "OpenID4VP — response mode direct_post",
-            "exchangeId": "add72e72-0af3-4d2b-b18c-b8054334916a"
+            "exchangeId": "57c03fbd-2731-411a-9bb0-2c339334c8f6"
           },
           {
-            "id": "6ee60291-83c9-46e4-9006-9f1b3fa811d1",
+            "id": "50e8d618-2d55-4068-91e9-fc4b0072ef17",
             "checkId": "VER-002",
             "stage": "verification",
             "severity": "INFO",
             "message": "Second opinion on the presented credential alone: Inji Verify says Valid. Not compared with Inji Verify (MOSIP Collab)'s Rejected: this run is judged on presentation checks (requested type, holder binding, nonce) that a credential-only check does not make",
             "specRef": "Playground differential verification (plan §12)",
-            "exchangeId": "f20fd23f-e48a-41d4-964a-3a68db014712"
+            "exchangeId": "dfc391be-3cd8-404b-85f3-5524f6129d22"
           },
           {
-            "id": "20649aae-5c99-4c9c-8cf7-9687f56eff1a",
+            "id": "9faa8b7e-cd73-4fdd-b192-975cc1b9d1e9",
             "checkId": "TAMPER-001",
             "stage": "verification",
             "severity": "WARN",
             "message": "Inji Verify (MOSIP Collab) rejected the T-NONCE-REPLAY presentation as REJECTED, not the expected INVALID",
             "specRef": "Playground tamper catalogue (plan §13)",
-            "exchangeId": "add72e72-0af3-4d2b-b18c-b8054334916a"
+            "exchangeId": "57c03fbd-2731-411a-9bb0-2c339334c8f6"
           }
         ],
         "tamper": {
@@ -4882,8 +4689,8 @@
           "mechanism": "wallet-hook",
           "expectedOutcome": "INVALID",
           "summary": "Resubmitted a vp_token captured in an earlier run to this new request",
-          "exchangeId": "add72e72-0af3-4d2b-b18c-b8054334916a",
-          "sourceRunId": "3003bda9-7213-4283-ae07-a8918d5c19cf",
+          "exchangeId": "57c03fbd-2731-411a-9bb0-2c339334c8f6",
+          "sourceRunId": "25f81cbf-d223-42fc-81db-a7d06f893f01",
           "observedOutcome": "REJECTED",
           "detected": true
         },
@@ -4893,16 +4700,16 @@
           "outcome": "VALID",
           "comparable": false,
           "agrees": false,
-          "exchangeId": "f20fd23f-e48a-41d4-964a-3a68db014712"
+          "exchangeId": "dfc391be-3cd8-404b-85f3-5524f6129d22"
         },
         "prediction": {
           "status": "supported",
           "reasons": []
         },
-        "sequence": "sequenceDiagram\n  participant P as Playground<br/>(BFF)\n  participant I as Inji Certify<br/>(behind the Protocol Tap)\n  participant W as Mock wallet<br/>(wallet)\n  participant L as Mock wallet OpenID4VP code<br/>(inside the wallet, not observable)\n  participant V as Inji Verify (MOSIP Collab)<br/>(behind the Protocol Tap)\n  P->>I: Credential offer · 200\n  P-)W: Credential offer (QR / link)\n  W->>I: Credential offer · 200\n  W->>I: Issuer metadata · 200\n  W->>I: Authorization server metadata · 200\n  W->>I: Token exchange · 200\n  W->>I: Credential request · 200\n  P->>V: Create VP request · 201\n  P-)W: Authorization request (QR / link)\n  W->>V: Request object · 200\n  W->>V: DID resolution · 200\n  W--)L: Request to library (inferred)\n  Note over L: T-NONCE-REPLAY: Resubmitted a vp_token captured in an earlier run to this new request\n  L--)W: vp_token built and signed (inferred)\n  W-xV: TAMPERED · Presentation response · 400\n  P->>V: Status poll · 200\n  P-xV: Verification result · 404\n  Note over P: Second opinion from the other verifier · 200 (outside the protocol)",
-        "inspectorUrl": "http://localhost:8100/runs/60412ac6-cd6e-4672-967d-bdc64c3c4ba5?view=inspector"
+        "sequence": "sequenceDiagram\n  participant P as Playground<br/>(BFF)\n  participant I as Inji Certify<br/>(behind the Protocol Tap)\n  participant W as Mock wallet<br/>(wallet)\n  participant L as Mock wallet OpenID4VP code<br/>(inside the wallet, not observable)\n  participant V as Inji Verify (MOSIP Collab)<br/>(behind the Protocol Tap)\n  P->>I: Credential offer · 200\n  P-)W: Credential offer (QR / link)\n  W->>I: Credential offer · 200\n  W->>I: Issuer metadata · 200\n  W->>I: Authorization server metadata · 200\n  W->>I: Token exchange · 200\n  W->>I: Credential request · 200\n  P->>V: Create VP request · 201\n  P-)W: Authorization request (QR / link)\n  W->>V: Request object · 200\n  W->>V: DID resolution · 200\n  P->>V: Status poll · 200\n  W--)L: Request to library (inferred)\n  Note over L: T-NONCE-REPLAY: Resubmitted a vp_token captured in an earlier run to this new request\n  L--)W: vp_token built and signed (inferred)\n  W-xV: TAMPERED · Presentation response · 400\n  P-xV: Verification result · 404\n  Note over P: Second opinion from the other verifier · 200 (outside the protocol)",
+        "inspectorUrl": "http://localhost:8100/runs/5b2688c4-31bf-4366-a883-37f3f6a43331?view=inspector"
       },
-      "durationMs": 5016
+      "durationMs": 2009
     },
     {
       "key": "inji-certify → mock-wallet → inji-verify-collab · vc+sd-jwt · T-EXPIRED · expect EXPIRED",
@@ -4923,12 +4730,12 @@
         "format": "vc+sd-jwt"
       },
       "status": "pass",
-      "runId": "b21d4bc4-70b3-4b3c-b6ac-af7b21e36100",
+      "runId": "c19f9fc1-d755-4c66-8924-8f0ddca7bb7c",
       "report": {
-        "runId": "b21d4bc4-70b3-4b3c-b6ac-af7b21e36100",
-        "createdAt": "2026-12-09T04:58:33.763Z",
-        "finishedAt": "2026-12-09T04:58:35.214Z",
-        "durationMs": 1451,
+        "runId": "c19f9fc1-d755-4c66-8924-8f0ddca7bb7c",
+        "createdAt": "2026-12-10T09:00:54.269Z",
+        "finishedAt": "2026-12-10T09:00:56.094Z",
+        "durationMs": 1825,
         "mode": "full",
         "issuer": {
           "role": "issuer",
@@ -4970,21 +4777,21 @@
             "step": "offer_delivered",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 9
+            "durationMs": 5
           },
           {
             "phase": "issuing",
             "step": "oid4vci.token",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 28
+            "durationMs": 25
           },
           {
             "phase": "issuing",
             "step": "oid4vci.credential",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 37
+            "durationMs": 36
           },
           {
             "phase": "holding",
@@ -4998,14 +4805,14 @@
             "step": "request_created",
             "status": "done",
             "evidenceKind": "adapter",
-            "durationMs": 220
+            "durationMs": 285
           },
           {
             "phase": "presenting",
             "step": "request_delivered",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 222
+            "durationMs": 290
           },
           {
             "phase": "presenting",
@@ -5019,29 +4826,29 @@
             "step": "oid4vp.response",
             "status": "done",
             "evidenceKind": "tap",
-            "durationMs": 474
+            "durationMs": 592
           },
           {
             "phase": "verifying",
             "step": "verify.result",
             "status": "done",
             "evidenceKind": "adapter",
-            "durationMs": 243
+            "durationMs": 309
           }
         ],
         "correlation": "exact",
         "findings": [
           {
-            "id": "1ac41178-0d09-4850-aee7-1ff37f34ab93",
+            "id": "38de77be-b13a-499a-900d-e137c44adda4",
             "checkId": "VER-002",
             "stage": "verification",
             "severity": "INFO",
             "message": "Second opinion agrees: Inji Verify (MOSIP Collab) and Inji Verify both say Valid but expired",
             "specRef": "Playground differential verification (plan §12)",
-            "exchangeId": "faee1a31-d627-45e9-91af-11e4555d4724"
+            "exchangeId": "0c245469-fa2c-474b-9f60-1c77152f9768"
           },
           {
-            "id": "bf926443-f481-42dc-ac08-e002da41908d",
+            "id": "4e8c254c-eb81-4fba-8ff5-cabb1e7bc018",
             "checkId": "TAMPER-001",
             "stage": "verification",
             "severity": "PASS",
@@ -5065,7 +4872,7 @@
           "reason": "verificationStatus EXPIRED",
           "comparable": true,
           "agrees": true,
-          "exchangeId": "faee1a31-d627-45e9-91af-11e4555d4724"
+          "exchangeId": "0c245469-fa2c-474b-9f60-1c77152f9768"
         },
         "prediction": {
           "status": "supported",
@@ -5078,9 +4885,9 @@
           ]
         },
         "sequence": "sequenceDiagram\n  participant P as Playground<br/>(BFF)\n  participant I as Inji Certify<br/>(behind the Protocol Tap)\n  participant W as Mock wallet<br/>(wallet)\n  participant L as Mock wallet OpenID4VP code<br/>(inside the wallet, not observable)\n  participant V as Inji Verify (MOSIP Collab)<br/>(behind the Protocol Tap)\n  Note over I: T-EXPIRED: Issued FarmerCredentialSdJwtExpired (signed with validity in the past) instead of FarmerCredentialSdJwt\n  P->>I: Credential offer · 200\n  P-)W: Credential offer (QR / link)\n  W->>I: Credential offer · 200\n  W->>I: Issuer metadata · 200\n  W->>I: Authorization server metadata · 200\n  W->>I: Token exchange · 200\n  W->>I: Credential request · 200\n  P->>V: Create VP request · 201\n  P-)W: Authorization request (QR / link)\n  W->>V: Request object · 200\n  W->>V: DID resolution · 200\n  W--)L: Request to library (inferred)\n  L--)W: vp_token built and signed (inferred)\n  W->>V: Presentation response · 200\n  P->>V: Status poll · 200\n  P->>V: Verification result · 200\n  Note over P: Second opinion from the other verifier · 200 (outside the protocol)",
-        "inspectorUrl": "http://localhost:8100/runs/b21d4bc4-70b3-4b3c-b6ac-af7b21e36100?view=inspector"
+        "inspectorUrl": "http://localhost:8100/runs/c19f9fc1-d755-4c66-8924-8f0ddca7bb7c?view=inspector"
       },
-      "durationMs": 2011
+      "durationMs": 2008
     }
   ]
 }
